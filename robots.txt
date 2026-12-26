@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+# Replace with the confirmed domain before launch:
+# Sitemap: https://YOUR-DOMAIN.example/sitemap.xml

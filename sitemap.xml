@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace YOUR-DOMAIN.example with the confirmed Academy domain before launch. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://YOUR-DOMAIN.example/</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/about.html</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/programs.html</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/spark-trybe.html</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/events.html</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/blog.html</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/impact.html</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/contact.html</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/register.html</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/privacy.html</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/terms.html</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/article-before-you-write-think.html</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/article-first-draft-is-allowed-to-be-rough.html</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/article-say-it-clearly.html</loc></url>
+</urlset>
