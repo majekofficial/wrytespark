@@ -294,7 +294,7 @@ p{margin:0 0 .85em}
 .menu-btn{background:transparent;color:var(--blue-950);border:1px solid var(--line-strong);border-radius:999px;
   padding:7px 14px;min-height:38px;font-weight:600;line-height:1.25;cursor:pointer;font-size:.82rem;font-family:inherit;transition:border-color .18s ease,background .18s ease}
 .menu-btn:hover{border-color:var(--blue-900);background:var(--paper)}
-.header-cta{display:none}
+.btn.header-cta{display:none}
 @media(min-width:1020px){
   .menu-btn{display:none}
   .main-nav{display:block}
@@ -302,7 +302,7 @@ p{margin:0 0 .85em}
   .main-nav a{border:0;padding:7px 2px;font-size:.92rem;font-weight:600;color:#333a47}
   .main-nav a:hover{color:var(--orange-dark)}
   .main-nav a[aria-current="page"]{color:var(--orange-dark);box-shadow:inset 0 -2px 0 var(--orange);border-radius:0}
-  .header-cta{display:inline-block}
+  .btn.header-cta{display:inline-flex}
 }
 
 /* Buttons — pill geometry, flat (writer.com-inspired restraint, WryteSpark palette) */
@@ -585,6 +585,43 @@ details.faq p{margin:0;padding:0 38px 17px 2px;font-size:.93rem;line-height:1.5}
 .resource-tile .soon{font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
 .resource-tile .btn{margin-top:auto;align-self:flex-start}
 @media(prefers-reduced-motion:reduce){details.faq summary::after{transition:none}}
+
+/* Mobile compact — normal phone view stays small and clean */
+@media(max-width:640px){
+  body{font-size:14px}
+  .wrap{padding:0 16px}
+  h1{font-size:1.72rem}
+  h2{font-size:1.32rem}
+  h3{font-size:.98rem}
+  .lead{font-size:.92rem}
+  .eyebrow{font-size:.64rem;letter-spacing:.18em}
+  .header-inner{padding:10px 14px;gap:8px}
+  .brand-mark{width:30px;height:30px}
+  .brand-text{display:none}
+  .btn.header-founder,.menu-btn{min-height:32px;padding:5px 11px;font-size:.74rem}
+  .btn{min-height:34px;padding:7px 14px;font-size:.8rem}
+  .btn.small{min-height:30px;padding:5px 11px;font-size:.76rem}
+  .btn-row{gap:8px;margin-top:18px}
+  .hero .wrap{padding-top:44px;padding-bottom:48px}
+  .glass-chips{margin-top:22px;gap:7px}
+  .glass-chips li{padding:5px 11px;font-size:.74rem}
+  .page-hero .wrap{padding-top:40px;padding-bottom:44px}
+  .page-hero h1{font-size:1.55rem}
+  .section{padding:44px 0}
+  .section-head{margin-bottom:24px}
+  .grid{gap:12px}
+  .card{padding:17px;border-radius:14px}
+  .card p{font-size:.88rem}
+  .card-body{padding:16px 17px 18px}
+  .chips li{padding:5px 11px;font-size:.78rem}
+  .quote-band,.cta-band{padding:30px 20px;border-radius:18px}
+  .resource-tile{padding:17px}
+  .form-card{padding:19px}
+  .faq-list{padding:4px 17px}
+  details.faq summary{font-size:.9rem}
+  details.faq p{font-size:.88rem}
+  .site-footer .wrap{padding-top:44px}
+}
 
 /* Preview routing + dialog */
 .page{display:none}
@@ -943,18 +980,20 @@ def header(active="", preview=False):
         items.append(f'<li><a href="{href}" data-route="{route}"{current}>{label}</a></li>')
     home_href = "#/home" if preview else "index.html"
     reg_href = "#/register" if preview else "register.html"
+    founder_href = "#/founder" if preview else "founder.html"
     skip = "#main-content" if preview else "#main"
     return f"""<a class="skip-link" href="{skip}">Skip to main content</a>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="{home_href}" aria-label="WryteSpark Academy home">
       {LOGO_SVG}
-      <span><span class="brand-name">WryteSpark Academy</span>
+      <span class="brand-text"><span class="brand-name">WryteSpark Academy</span>
       <span class="brand-tag">Think. Write. Connect.</span></span>
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Main navigation">
       <ul>{''.join(items)}</ul>
     </nav>
+    <a class="btn small secondary header-founder" href="{founder_href}">Meet the Founder</a>
     <a class="btn small header-cta" href="{reg_href}">Register for a Program</a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
   </div>
@@ -984,6 +1023,7 @@ def footer(preview=False):
           <li><a href="{href('register')}">Register for a Program</a></li>
           <li><a href="{href('spark-trybe')}">Join Spark Trybe</a></li>
           <li><a href="{href('blog')}">Writing Friday articles</a></li>
+          <li><a href="{href('founder')}">Meet the Founder</a></li>
           <li><a href="{href('impact')}">Testimonials &amp; Impact</a></li>
           <li><a href="{href('contact')}">Contact &amp; partnerships</a></li>
           <li><a href="{href('admin')}">Admin (test mode)</a></li>
@@ -1572,6 +1612,21 @@ or <a href="register.html">register your interest</a> in a program.</div>
 
 
 
+def founder_body():
+    return f"""
+{page_hero("Meet the Founder", "The story behind WryteSpark Academy",
+  "Founder story and photograph coming soon.")}
+<section class="section"><div class="wrap narrow">
+<div class="card">
+<span class="badge">Coming soon</span>
+<h3>Meet the Founder</h3>
+<p>This page is ready for the founder&rsquo;s story, photograph and message. Content will be added once provided.</p>
+<div class="btn-row"><a class="btn secondary" href="about.html">About the Academy</a>
+<a class="btn" href="contact.html">Contact Us</a></div>
+</div>
+</div></section>
+"""
+
 def impact_body():
     areas = [
         ("Participant Testimonials", "Words from participants, shared with permission."),
@@ -1943,6 +1998,9 @@ PAGES = [
      "WryteSpark Academy is a growth-oriented learning organization built on writing, critical thinking "
      "and communication. Our vision, mission and core values.",
      about_body, "about", ORG_LD),
+    ("founder", "Meet the Founder | WryteSpark Academy",
+     "Meet the founder of WryteSpark Academy. Founder story and photograph coming soon.",
+     founder_body, "", ORG_LD),
     ("programs", "Our Programs | WryteSpark Academy",
      "Think, Write and Connect learning pathways at WryteSpark Academy. Register your interest in "
      "programs for critical thinking, writing, communication and leadership.",
