@@ -294,7 +294,7 @@ p{margin:0 0 .85em}
 .menu-btn{background:transparent;color:var(--blue-950);border:1px solid var(--line-strong);border-radius:999px;
   padding:7px 14px;min-height:38px;font-weight:600;line-height:1.25;cursor:pointer;font-size:.82rem;font-family:inherit;transition:border-color .18s ease,background .18s ease}
 .menu-btn:hover{border-color:var(--blue-900);background:var(--paper)}
-.btn.header-cta{display:none}
+.btn.header-cta{display:inline-flex}
 @media(min-width:1020px){
   .menu-btn{display:none}
   .main-nav{display:block}
@@ -598,7 +598,9 @@ details.faq p{margin:0;padding:0 38px 17px 2px;font-size:.93rem;line-height:1.5}
   .header-inner{padding:10px 14px;gap:8px}
   .brand-mark{width:30px;height:30px}
   .brand-text{display:none}
-  .btn.header-founder,.menu-btn{min-height:32px;padding:5px 11px;font-size:.74rem}
+  .header-inner{padding:9px 10px;gap:6px}
+  .brand-mark{width:28px;height:28px}
+  .btn.header-cta,.btn.header-founder,.menu-btn{min-height:30px;padding:4px 8px;font-size:.66rem;letter-spacing:-.01em}
   .btn{min-height:34px;padding:7px 14px;font-size:.8rem}
   .btn.small{min-height:30px;padding:5px 11px;font-size:.76rem}
   .btn-row{gap:8px;margin-top:18px}
@@ -993,8 +995,8 @@ def header(active="", preview=False):
     <nav class="main-nav" id="main-nav" aria-label="Main navigation">
       <ul>{''.join(items)}</ul>
     </nav>
-    <a class="btn small secondary header-founder" href="{founder_href}">Meet the Founder</a>
     <a class="btn small header-cta" href="{reg_href}">Register for a Program</a>
+    <a class="btn small header-founder" href="{founder_href}">Meet the Founder</a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
   </div>
 </header>"""
