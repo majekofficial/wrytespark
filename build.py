@@ -598,9 +598,9 @@ details.faq p{margin:0;padding:0 38px 17px 2px;font-size:.93rem;line-height:1.5}
   .header-inner{padding:10px 14px;gap:8px}
   .brand-mark{width:30px;height:30px}
   .brand-text{display:none}
-  .header-inner{padding:9px 10px;gap:6px}
-  .brand-mark{width:28px;height:28px}
-  .btn.header-cta,.btn.header-founder,.menu-btn{min-height:30px;padding:4px 8px;font-size:.66rem;letter-spacing:-.01em}
+  .header-inner{padding:9px 8px;gap:5px}
+  .brand-mark{width:26px;height:26px}
+  .btn.header-cta,.btn.header-founder,.menu-btn{min-height:29px;padding:4px 7px;font-size:.6rem;letter-spacing:-.01em}
   .btn{min-height:34px;padding:7px 14px;font-size:.8rem}
   .btn.small{min-height:30px;padding:5px 11px;font-size:.76rem}
   .btn-row{gap:8px;margin-top:18px}
@@ -612,7 +612,12 @@ details.faq p{margin:0;padding:0 38px 17px 2px;font-size:.93rem;line-height:1.5}
   .section{padding:44px 0}
   .section-head{margin-bottom:24px}
   .grid{gap:12px}
-  .card{padding:17px;border-radius:14px}
+  .card{padding:15px;border-radius:13px}
+  .believe-quote{font-size:1.42rem}
+  .believe-sub{font-size:.9rem;margin-bottom:18px}
+  .believe-tiles{gap:10px}
+  .believe-tile{padding:13px;border-radius:12px;font-size:.82rem;line-height:1.35}
+  .believe-tile span{font-size:.64rem;margin-bottom:5px}
   .card p{font-size:.88rem}
   .card-body{padding:16px 17px 18px}
   .chips li{padding:5px 11px;font-size:.78rem}
@@ -2054,7 +2059,7 @@ FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
 
 
 def head(title, desc, ld=None, inline_css=False, noindex=False):
-    style = f"<style>{css_text(embed_fonts=True)}</style>" if inline_css else '<link rel="stylesheet" href="styles.css">'
+    style = f"<style>{css_text(embed_fonts=True)}</style>" if inline_css else '<link rel="stylesheet" href="styles.css?v=4">'
     robots = '<meta name="robots" content="noindex,nofollow">' if noindex else '<meta name="robots" content="index,follow">'
     ld_tag = ""
     if ld:
@@ -2086,7 +2091,7 @@ def render_static(slug, title, desc, body_fn, active, ld):
             + "\n<body>\n" + header(active)
             + '\n<main id="main">\n' + body_fn() + "\n</main>\n"
             + footer()
-            + '\n<script src="app.js" defer></script>\n</body>\n</html>\n')
+            + '\n<script src="app.js?v=4" defer></script>\n</body>\n</html>\n')
 
 
 LINK_RE = re.compile(r'href="([a-z0-9-]+)\.html(?:#([a-z0-9-]+))?"')
