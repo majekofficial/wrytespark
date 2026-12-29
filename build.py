@@ -30,36 +30,36 @@ NAV = [
 
 VALUES = [
     ("Intentionality", "Growth begins with purpose."),
-    ("Excellence", "Quality in thinking, learning and execution."),
+    ("Excellence", "Quality in all we do."),
     ("Authenticity", "Discover, develop and own your voice."),
-    ("Continuous Growth", "Becoming is a lifelong journey."),
+    ("Continuous Growth", "Becoming is lifelong."),
     ("Meaningful Impact", "Knowledge should create value."),
-    ("Innovation", "Curiosity, creativity, real solutions."),
+    ("Innovation", "Curiosity. Creativity. Solutions."),
 ]
 
 PILLARS = [
     {
         "id": "think", "name": "Think", "kicker": "Personal and Intellectual Growth",
         "image": "think", "alt": "Hands writing reflections in a notebook",
-        "short": "Understand yourself, ask better questions, explore perspectives and develop independent ideas.",
-        "detail": "Helping individuals understand themselves, develop independent perspectives and become intentional thinkers.",
-        "outcomes": ["Sharper questions", "Reflective journaling", "Clear, independent ideas", "Confidence in your perspective"],
+        "short": "Understand yourself. Ask better questions. Think independently.",
+        "detail": "Understand yourself and think independently.",
+        "outcomes": ["Sharper questions", "Journaling", "Independent ideas", "Confidence"],
         "topics": ["Self-discovery", "Critical thinking", "Journaling", "Idea development"],
     },
     {
         "id": "write", "name": "Write", "kicker": "Writing and Communication",
         "image": "write", "alt": "A young woman writing in a notebook",
-        "short": "Turn your thoughts into clear, intentional, meaningful and compelling communication.",
-        "detail": "Helping individuals transform their thoughts into clear, structured, intentional and impactful communication.",
-        "outcomes": ["Clarity and structure", "Stories that hold attention", "Professional communication", "A trained editing eye"],
+        "short": "Turn thoughts into clear, compelling communication.",
+        "detail": "Turn thoughts into clear, structured communication.",
+        "outcomes": ["Clarity", "Stories that hold", "Professional writing", "Editing eye"],
         "topics": ["Content writing", "Storytelling", "Creative writing", "Editing"],
     },
     {
         "id": "connect", "name": "Connect", "kicker": "Community and Leadership",
         "image": "connect", "alt": "Young professionals collaborating around a laptop",
-        "short": "Build relationships, share your voice, communicate your values and create meaningful impact.",
-        "detail": "Helping individuals develop the confidence and skills needed to build relationships, communicate their ideas and lead with purpose.",
-        "outcomes": ["Confident public speaking", "Relationships that support growth", "Intentional personal brand", "Ideas that move people"],
+        "short": "Build relationships. Share your voice. Lead with purpose.",
+        "detail": "Build relationships, share ideas and lead with purpose.",
+        "outcomes": ["Public speaking", "Strong relationships", "Personal brand", "Ideas that move"],
         "topics": ["Public speaking", "Networking", "Personal branding", "Leadership"],
     },
 ]
@@ -75,20 +75,19 @@ TRANSFORMATION = [
 
 FAQS = [
     ("Who can join WryteSpark Academy?",
-     "Students, aspiring writers, professionals, emerging leaders &mdash; anyone growing in writing "
-     "and communication."),
+     "Anyone growing in writing and communication."),
     ("Do I need prior writing experience?",
-     "Not necessarily. Beginner-friendly programs say so; others state their requirements clearly."),
+     "Not always. Each program states its requirements."),
     ("Are all WryteSpark Academy programs paid?",
-     "Both free and paid opportunities are offered. Each program page shows the details."),
+     "No. Free and paid programs are offered."),
     ("How do I join Spark Trybe?",
      "Through the official community link on the Spark Trybe page."),
     ("How will I receive details about my registered program?",
-     "Registered participants receive details through our approved communication channels."),
+     "Through our approved channels, after registration."),
     ("Can I partner or collaborate with WryteSpark Academy?",
-     "Yes &mdash; partnerships aligned with our vision and mission are welcome. Reach us via Contact."),
+     "Yes. Reach us via Contact."),
     ("Will participants receive certificates?",
-     "Where applicable, this is stated on the individual program page."),
+     "Where applicable, the program page says so."),
 ]
 
 ARTICLES = [
@@ -101,21 +100,20 @@ ARTICLES = [
         "image": "think", "alt": "Hands writing reflections in a notebook",
         "read": "4 min read",
         "body": """
-<p>Many people sit down to write and immediately start fighting the blank page. They write a sentence, delete it, write another, and conclude that they are &ldquo;not good at writing.&rdquo; Often, the real problem is earlier: they have not yet decided what they actually think.</p>
-<p>Writing is thinking made visible. If the thinking is still foggy, the sentences will be foggy too. That is not a failure of talent. It is a signal to pause and think first.</p>
+<p>Staring at a blank page, deleting every sentence? The problem is usually earlier: you have not decided what you think.</p>
+<p>Writing is thinking made visible. Foggy thinking makes foggy sentences.</p>
 <h2>Start with one honest sentence</h2>
-<p>Before drafting, answer this question in one sentence: <strong>What do I want the reader to understand, feel or do after reading this?</strong> Not three things. One. If you cannot say it in one sentence, you do not have a point yet &mdash; you have a topic. Topics are wide; points are sharp. &ldquo;Consistency&rdquo; is a topic. &ldquo;Consistency beats intensity because small daily effort compounds&rdquo; is a point.</p>
-<h2>Ask the three thinking questions</h2>
+<p>Answer in one sentence: <strong>What should the reader understand, feel or do?</strong> One thing, not three. &ldquo;Consistency&rdquo; is a topic. &ldquo;Consistency beats intensity&rdquo; is a point.</p>
+<h2>Three thinking questions</h2>
 <ul>
-<li><strong>What do I believe about this?</strong> State your position plainly, even if it feels too simple.</li>
-<li><strong>Why do I believe it?</strong> List your reasons. Two or three strong reasons beat seven weak ones.</li>
-<li><strong>What would a thoughtful person say back?</strong> If you can answer the strongest objection, your writing becomes trustworthy.</li>
+<li><strong>What do I believe?</strong> Say it plainly.</li>
+<li><strong>Why?</strong> Two or three strong reasons beat seven weak ones.</li>
+<li><strong>What would a thoughtful person say back?</strong> Answer that, and readers trust you.</li>
 </ul>
-<p>Write the answers roughly, in fragments if you like. This is not the article; it is the skeleton the article will hang on.</p>
 <h2>Then write the ugly first version</h2>
-<p>With a point and reasons in hand, draft quickly without editing. Your job in the first draft is to get the thinking down, not to sound impressive. Impressive comes later, in revision, when you can see what you actually said.</p>
+<p>Draft fast, without editing. Impressive comes in revision.</p>
 <h2>Try it this week</h2>
-<p>Pick one idea you have been meaning to write about. Spend ten minutes on the one sentence and the three questions before you write a single paragraph. Notice how much easier the drafting becomes when the thinking is done first.</p>
+<p>Ten minutes on the sentence and questions, before any paragraph. Drafting gets easier.</p>
 <p>Before the writing comes the thinking. Beyond the writing comes the impact.</p>
 """,
     },
@@ -128,23 +126,20 @@ ARTICLES = [
         "image": "write", "alt": "A young woman writing in a notebook",
         "read": "4 min read",
         "body": """
-<p>Here is a quiet truth about writing: the first draft of almost everything good was rough. The polished article you admired, the speech that moved you, the book you could not put down &mdash; each began as something its writer would not have shown you.</p>
-<p>The problem is not that your first drafts are rough. The problem is expecting them not to be, and then judging yourself mid-sentence until you stop writing altogether.</p>
+<p>Almost everything good began rough. The article you admired, the speech that moved you &mdash; each started as a draft its writer would not show you.</p>
+<p>Rough first drafts are not the problem. Expecting polished ones is.</p>
 <h2>Two different jobs</h2>
-<p>Drafting and editing are two different jobs, and they need two different mindsets. The drafter is generous and fast: get it down, keep moving, leave gaps. The editor is strict and slow: cut, sharpen, rearrange. When you try to do both at the same time, you get neither &mdash; you get stuck.</p>
-<p>So give each job its own time. While drafting, you are not allowed to delete whole paragraphs or hunt for the perfect word. If a sentence is clumsy, mark it and move on. The editor will have a turn.</p>
-<h2>How to draft without freezing</h2>
+<p>Drafting is generous and fast. Editing is strict and slow. Do both at once and you freeze. Give each its own time: while drafting, no deleting, no perfect-word hunting.</p>
+<h2>Draft without freezing</h2>
 <ul>
-<li><strong>Set a small target.</strong> Three hundred words, or fifteen minutes. Small targets get finished.</li>
-<li><strong>Write the easy part first.</strong> You do not have to start at the beginning. Start where the energy is.</li>
-<li><strong>Leave placeholders.</strong> Write &ldquo;[example here]&rdquo; and keep going. Momentum matters more than completeness.</li>
-<li><strong>End mid-thought if you must.</strong> Stopping while you still know what comes next makes tomorrow&rsquo;s start easier.</li>
+<li><strong>Small target.</strong> 300 words, or fifteen minutes.</li>
+<li><strong>Easy part first.</strong> Start where the energy is.</li>
+<li><strong>Placeholders.</strong> &ldquo;[example here]&rdquo; &mdash; keep moving.</li>
 </ul>
-<h2>Editing is where quality is made</h2>
-<p>When you return with fresh eyes, read the draft aloud. Your ear will catch what your eye missed: sentences that run too long, words repeated, points that arrive before they are earned. Cut anything that does not serve your one main point. Shorten sentences that make the reader work. Replace vague words with specific ones.</p>
-<p>This is not a sign that the draft failed. This is the process working exactly as it should.</p>
+<h2>Editing makes the quality</h2>
+<p>Return fresh. Read aloud. Cut what does not serve your point. That is the process working.</p>
 <h2>Try it this week</h2>
-<p>Choose one piece you have been avoiding because it has to be &ldquo;good.&rdquo; Give yourself twenty minutes to write the rough version, with editing strictly forbidden. Then schedule a separate twenty minutes to edit. You may be surprised how much of the fear was just two jobs fighting in the same chair.</p>
+<p>Twenty minutes drafting, editing forbidden. Then twenty minutes editing, separately.</p>
 """,
     },
     {
@@ -156,20 +151,20 @@ ARTICLES = [
         "image": "desk", "alt": "A notebook, pen and coffee on a writer&rsquo;s desk",
         "read": "5 min read",
         "body": """
-<p>You can have a brilliant idea and still lose your audience in the first paragraph. Not because the idea was weak, but because the sentences made the reader work too hard to find it. Clarity is not the enemy of depth. Clarity is how depth reaches people.</p>
+<p>A brilliant idea can still lose readers in paragraph one. Clarity is how depth reaches people.</p>
 <h2>1. Lead with the point</h2>
-<p>Busy readers decide quickly whether to keep reading. Put your main point early &mdash; in the first sentence or two &mdash; then explain and support it. Saving your best idea for the end is a gamble most readers will not wait for.</p>
+<p>Main point first, then support it. Readers will not wait for the end.</p>
 <h2>2. One idea per sentence</h2>
-<p>When a sentence carries three ideas, the reader has to unpack it like an overstuffed bag. Split it. Short sentences are not childish; they are confident. Vary the length so the writing breathes, but let each sentence do one job well.</p>
-<h2>3. Choose concrete words</h2>
-<p>Abstract words hide weak thinking. &ldquo;We leverage synergies to optimise outcomes&rdquo; says almost nothing. &ldquo;We work together so students finish the course&rdquo; says something real. Whenever you write a vague word &mdash; <em>things, stuff, various, impactful</em> &mdash; ask: what exactly do I mean? Then write that.</p>
+<p>Split overloaded sentences. Short is confident, not childish.</p>
+<h2>3. Concrete words</h2>
+<p>&ldquo;Leverage synergies&rdquo; says nothing. Say what you mean, exactly.</p>
 <h2>4. Use examples</h2>
-<p>An example is a bridge between your idea and the reader&rsquo;s life. After making a claim, show it: a short story, a before-and-after, a familiar situation. People remember examples long after they forget definitions.</p>
-<h2>5. Read it as a stranger</h2>
-<p>Before you share anything important, read it once pretending you know nothing about the topic. Where would a stranger get confused? Which word would they stumble on? What question would they ask that you have not answered? Fix those places, and your writing becomes welcoming without becoming shallow.</p>
+<p>After a claim, show it. People remember examples.</p>
+<h2>5. Read as a stranger</h2>
+<p>Where would a stranger stumble? Fix those places.</p>
 <h2>Try it this week</h2>
-<p>Take a message, post or paragraph you wrote recently. Rewrite it using the five habits: point first, one idea per sentence, concrete words, one example, stranger test. Compare the two versions. The clearer one is not less intelligent &mdash; it is more generous.</p>
-<p>Your voice is worth developing. Make it easy for people to hear.</p>
+<p>Rewrite one recent message with these five habits. Clearer is more generous.</p>
+<p>Your voice is worth developing. Make it easy to hear.</p>
 """,
     },
 ]
@@ -306,11 +301,11 @@ p{margin:0 0 .85em}
 }
 
 /* Buttons — pill geometry, flat (writer.com-inspired restraint, WryteSpark palette) */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;background:var(--orange);color:#fff;text-decoration:none;font-weight:600;
-  font-family:inherit;padding:8px 18px;border-radius:999px;border:1px solid var(--orange);cursor:pointer;
-  font-size:.85rem;line-height:1.3;text-align:center;white-space:nowrap;max-width:100%;box-shadow:none;
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:30px;background:var(--orange);color:#fff;text-decoration:none;font-weight:600;
+  font-family:inherit;padding:6px 14px;border-radius:999px;border:1px solid var(--orange);cursor:pointer;
+  font-size:.78rem;line-height:1.3;text-align:center;white-space:nowrap;max-width:100%;box-shadow:none;
   transition:background .18s ease,border-color .18s ease,transform .18s ease}
-@media(min-width:860px){.btn{min-height:36px;padding:7px 16px;font-size:.82rem}}
+@media(min-width:860px){.btn{min-height:32px;padding:6px 14px;font-size:.78rem}}
 .btn:hover{background:var(--orange-dark);border-color:var(--orange-dark);color:#fff;transform:translateY(-1px)}
 .btn.secondary{background:transparent;color:var(--blue-900);border-color:var(--line-strong);box-shadow:none}
 .btn.secondary:hover{background:var(--paper);border-color:var(--blue-900);color:var(--blue-950);box-shadow:none}
@@ -320,7 +315,7 @@ p{margin:0 0 .85em}
   background:transparent;color:#fff;border-color:rgba(255,255,255,.45);box-shadow:none}
 .hero .btn.secondary:hover,.cta-band .btn.secondary:hover,.quote-band .btn.secondary:hover{
   background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.8);color:#fff}
-.btn.small{min-height:30px;padding:5px 12px;font-size:.76rem;border-radius:999px}
+.btn.small{min-height:27px;padding:4px 10px;font-size:.72rem;border-radius:999px}
 .btn.danger{background:var(--err);border-color:var(--err);box-shadow:none}
 .btn.danger:hover{background:#8f1d17;border-color:#8f1d17}
 .btn.ghost{background:transparent;color:var(--blue-800);border-color:var(--line);box-shadow:none}
@@ -600,10 +595,10 @@ details.faq p{margin:0;padding:0 38px 17px 2px;font-size:.93rem;line-height:1.5}
   .brand-text{display:none}
   .header-inner{padding:9px 8px;gap:5px}
   .brand-mark{width:26px;height:26px}
-  .btn.header-cta,.btn.header-founder{min-height:26px;padding:3px 6px;font-size:.57rem;letter-spacing:-.01em}
-  .menu-btn{min-height:26px;padding:3px 9px;font-size:.68rem}
-  .btn{min-height:28px;padding:5px 11px;font-size:.72rem}
-  .btn.small{min-height:26px;padding:4px 9px;font-size:.68rem}
+  .btn.header-cta,.btn.header-founder{min-height:24px;padding:3px 6px;font-size:.54rem;letter-spacing:-.01em}
+  .menu-btn{min-height:24px;padding:3px 9px;font-size:.64rem}
+  .btn{min-height:26px;padding:4px 10px;font-size:.68rem}
+  .btn.small{min-height:24px;padding:3px 8px;font-size:.64rem}
   .btn-row{gap:7px;margin-top:15px}
   .hero .wrap{padding-top:36px;padding-bottom:40px}
   .glass-chips{margin-top:22px;gap:7px}
@@ -1108,7 +1103,6 @@ def faq_block():
 {img("community", "card-img")}
 <div class="card-body">
 <h3>Still have a question?</h3>
-<p>Ask us directly &mdash; we would love to hear from you.</p>
 <p><a class="btn small" href="contact.html">Contact Us</a></p>
 </div></aside>
 </div>
@@ -1116,7 +1110,7 @@ def faq_block():
 
 
 def cta_band(title="Your voice is worth developing. Your ideas are worth sharing.",
-             text="Take the next step towards becoming a more intentional thinker, writer and communicator."):
+             text="Start becoming a clearer thinker, writer and communicator."):
     return f"""<section class="section"><div class="wrap">
 <div class="cta-band"><p class="eyebrow">Begin</p><h2>{title}</h2><p>{text}</p>
 <div class="btn-row">
@@ -1130,11 +1124,8 @@ def philosophy_band():
 <div class="quote-band philosophy-band">
 <p class="eyebrow">Our philosophy</p>
 <h2>Before the writing comes the thinking. Beyond the writing comes the impact.</h2>
-<p>WryteSpark Academy exists to raise individuals who do not merely consume information or put words
-on paper, but who think independently, understand themselves, communicate intentionally, create
-innovative ideas and use their voices to create meaningful change.</p>
-<p>Writing is more than a skill. It is a foundation for clarity, confidence, leadership,
-self-discovery and transformation.</p>
+<p>We raise people who think independently, communicate intentionally and use their voices to
+create change. Writing is a foundation for clarity, confidence and leadership.</p>
 <p class="pull-line" style="color:#fff;margin-top:18px">Think. Write. Connect.</p>
 <div class="btn-row">
 <a class="btn light" href="register.html">Get Started</a>
@@ -1154,17 +1145,11 @@ def home_body():
 <div class="wrap">
 <p class="eyebrow">Think &middot; Write &middot; Connect</p>
 <h1>Don&rsquo;t just write words. Build a <span class="accent">voice</span> that matters.</h1>
-<p class="lead">A growth-oriented learning organization helping you think critically, write
-intentionally and communicate with confidence.</p>
+<p class="lead">Think critically. Write intentionally. Communicate with confidence.</p>
 <div class="btn-row">
 <a class="btn" href="programs.html">Explore Our Programs</a>
 <a class="btn secondary" href="spark-trybe.html">Join Spark Trybe</a>
 </div>
-<ul class="glass-chips">
-<li>Practical training</li>
-<li>Meaningful conversations</li>
-<li>Discover your voice</li>
-</ul>
 </div>
 </section>
 
@@ -1173,7 +1158,6 @@ intentionally and communicate with confidence.</p>
 <p class="eyebrow">01 &middot; What we believe</p>
 <h2 class="believe-quote">Before the writing comes the thinking.<br>
 Beyond the writing comes the <span class="accent">impact.</span></h2>
-<p class="believe-sub">Developing your voice transforms how you learn, lead, connect and contribute.</p>
 <div class="believe-tiles">
 <div class="believe-tile"><span>01</span>Understand yourself</div>
 <div class="believe-tile"><span>02</span>Organise your thoughts</div>
@@ -1189,47 +1173,37 @@ Beyond the writing comes the <span class="accent">impact.</span></h2>
 <h2>Think. Write. Connect.</h2></div>
 {pillar_cards()}
 <div class="btn-row">
-<a class="btn secondary" href="about.html">Discover Our Learning Approach</a></div>
+<a class="btn secondary" href="about.html">Our Approach</a></div>
 </div></section>
 
 <section class="section"><div class="wrap split">
 <div>
 <p class="eyebrow">03 &middot; Who we are here for</p>
 <h2>There is a place for you here.</h2>
-<p class="lead">Whether you are a student finding your voice, an aspiring writer developing your
-craft, a professional seeking clearer communication or an emerging leader ready to create value,
-there is a place for you here.</p>
-<ul class="chips">{chips}</ul>
+<p class="lead">Students, writers, professionals, leaders &mdash; welcome.</p>
 </div>
 {img("reading")}
 </div></section>
 
 <section class="section tint"><div class="wrap">
 <div class="section-head"><p class="eyebrow">04 &middot; Explore opportunities</p>
-<h2>Learn. Grow. Connect.</h2>
-<p class="lead">Learn through practical programs, grow through community challenges and connect
-through conversations that challenge you to become more.</p></div>
+<h2>Learn. Grow. Connect.</h2></div>
 <div class="grid cols-3">
 <article class="card img-card">{img("connect", "card-img")}<div class="card-body">
 <span class="badge">Programs</span><h3>Practical programs</h3>
-<p>Think, Write and Connect learning pathways.</p>
 <p><a class="card-link" href="programs.html">View Programs &rarr;</a></p></div></article>
 <article class="card img-card">{img("events", "card-img")}<div class="card-body">
 <span class="badge blue">Events</span><h3>Workshops &amp; conversations</h3>
-<p>Webinars, masterclasses and writing challenges.</p>
 <p><a class="card-link" href="events.html">Explore Upcoming Events &rarr;</a></p></div></article>
 <article class="card img-card">{img("community", "card-img")}<div class="card-body">
 <span class="badge green">Community</span><h3>Spark Trybe</h3>
-<p>Find your people. Develop your voice. Grow together.</p>
 <p><a class="card-link" href="spark-trybe.html">Join the Community &rarr;</a></p></div></article>
 </div>
 </div></section>
 
 <section class="section alt"><div class="wrap">
 <div class="section-head"><p class="eyebrow">05 &middot; Resources</p>
-<h2>Ideas worth thinking about. Lessons worth applying.</h2>
-<p class="lead">Explore Writing Friday, practical guides and thoughtful articles on writing,
-communication, critical thinking and personal growth.</p></div>
+<h2>Ideas worth thinking about. Lessons worth applying.</h2></div>
 <div class="grid cols-3">{article_cards()}</div>
 <div class="btn-row"><a class="btn secondary" href="blog.html#resources">Visit the Resource Centre</a></div>
 </div></section>
@@ -1238,8 +1212,7 @@ communication, critical thinking and personal growth.</p></div>
 <div>
 <p class="eyebrow">06 &middot; Testimonials &amp; impact</p>
 <h2>Growth you can see. Impact you can feel.</h2>
-<p class="lead">Stories, transformations and verified impact from our programs and community &mdash;
-published as they are confirmed.</p>
+<p class="lead">Verified stories, published as confirmed.</p>
 <div class="btn-row"><a class="btn secondary" href="impact.html">See Our Impact</a></div>
 </div>
 {img("community")}
@@ -1248,7 +1221,6 @@ published as they are confirmed.</p>
 <section class="section" style="padding-top:0"><div class="wrap">
 <div class="cta-band"><p class="eyebrow">Begin</p>
 <h2>Your voice is worth developing. Your ideas are worth sharing.</h2>
-<p>Take the next step towards becoming a more intentional thinker, writer and communicator.</p>
 <div class="btn-row"><a class="btn light" href="register.html">Get Started</a></div>
 </div></div></section>
 """
@@ -1258,20 +1230,14 @@ published as they are confirmed.</p>
 def about_body():
     return f"""
 {page_hero("About Us", "A growth-oriented learning organization",
-  "Writing as a foundation for thinking, communication and transformation.")}
+  "Writing, thinking, communication, transformation.")}
 <section class="section"><div class="wrap split">
 <div>
 <p class="eyebrow">Who we are</p>
 <h2>More than words on paper</h2>
-<p class="lead">WryteSpark Academy is a growth-oriented learning organization founded on the belief
-that writing is a foundation for thinking, communication and transformation.</p>
-<p>We exist for individuals who want more than the ability to put words on paper. We help people
-understand themselves, organize their ideas, discover their voices and communicate in ways that
-create value.</p>
-<p>Our learning experiences combine writing, critical thinking, personal development, communication
-and community.</p>
-<p>Because whether you are building a career, leading a team, sharing a story or creating something
-new, your ability to think and communicate matters.</p>
+<p class="lead">We help people understand themselves, organise their ideas and communicate
+in ways that create value.</p>
+<p>Writing, critical thinking, personal development and community &mdash; combined.</p>
 <div class="btn-row"><a class="btn" href="programs.html">Explore Our Programs</a>
 <a class="btn secondary" href="spark-trybe.html">Meet Spark Trybe</a></div>
 </div>
@@ -1281,13 +1247,11 @@ new, your ability to think and communicate matters.</p>
 <section class="section tint"><div class="wrap">
 <div class="grid cols-2">
 <article class="card"><p class="eyebrow">Our vision</p>
-<p class="lead" style="color:var(--ink)">To raise a generation of critical thinkers, intentional
-writers, and effective communicators who understand their voice, communicate with purpose, and create
-meaningful impact in their communities and the world.</p></article>
+<p class="lead" style="color:var(--ink)">A generation of critical thinkers and intentional
+writers who communicate with purpose and create impact.</p></article>
 <article class="card"><p class="eyebrow">Our mission</p>
-<p class="lead" style="color:var(--ink)">To equip young people with the knowledge, practical skills,
-tools, and supportive community needed to think critically, write intentionally, communicate
-confidently, and thrive in an evolving digital world.</p></article>
+<p class="lead" style="color:var(--ink)">Equip young people to think critically, write
+intentionally and communicate confidently.</p></article>
 </div>
 </div></section>
 
@@ -1296,11 +1260,8 @@ confidently, and thrive in an evolving digital world.</p></article>
 <div>
 <p class="eyebrow">What makes us different</p>
 <h2>Writing, connected to becoming</h2>
-<p class="lead">At WryteSpark Academy, we do not teach writing as an isolated skill. We connect
-writing to self-discovery, critical thinking, effective communication, leadership and innovation.</p>
-<p>Our goal is not simply to help people become better writers. It is to help them become individuals
-who can think clearly, express themselves meaningfully, develop innovative ideas and contribute value
-wherever they find themselves.</p>
+<p class="lead">We connect writing to self-discovery, thinking, communication and leadership
+&mdash; not just better writers, clearer people.</p>
 <p class="pull-line">Think. Write. Connect.</p>
 </div>
 </div></section>
@@ -1310,14 +1271,12 @@ wherever they find themselves.</p>
 <div class="empty-state">
 <p class="eyebrow" style="justify-content:center">Our story</p>
 <h3>The WryteSpark story &mdash; coming soon</h3>
-<p>The story behind WryteSpark Academy &mdash; what inspired its creation, the problem it seeks to
-solve and the transformation it hopes to create &mdash; will be published here once provided by the
-founder.</p>
+<p>Coming once provided by the founder.</p>
 </div>
 <div class="empty-state">
 <p class="eyebrow" style="justify-content:center">Meet the founder</p>
 <h3>Founder profile &mdash; coming soon</h3>
-<p>The founder&rsquo;s biography, photograph and introduction will appear here once approved.</p>
+<p>Biography and photograph coming once approved.</p>
 </div>
 </div>
 </div></section>
@@ -1342,7 +1301,7 @@ def programs_body():
 <div class="card-body">
 <span class="badge">Coming soon</span>
 <p class="eyebrow">{p['name']} &middot; {p['kicker']}</p>
-<h3>{p['name']} Pathway</h3><p>{p['detail']}</p>
+<h3>{p['name']} Pathway</h3>
 <p><a class="btn small secondary" href="programs.html#{p['id']}">View Program</a>
 <a class="btn small" href="register.html" data-preselect="{p['name']} Pathway">Register interest</a></p>
 </div></article>""")
@@ -1357,15 +1316,13 @@ def programs_body():
 <ul class="check-list">{outcomes}</ul>
 <ul class="chips" style="margin-top:16px">{topics}</ul>
 <p style="margin-top:16px"><span class="badge">Coming soon</span></p>
-<p class="hint">Level, format, curriculum, schedule, fee and registration deadline will be published
-once confirmed. Certificate information will be stated on the program page where applicable.</p>
+<p class="hint">Schedule, fee and deadline published once confirmed.</p>
 <div class="btn-row"><a class="btn" href="register.html" data-preselect="{p['name']} Pathway">Register your interest</a></div>
 </div>
 </div></section>""")
     return f"""
 {page_hero("Our Programs", "Growth is not limited to one skill.",
-  "Our programs are designed to help individuals develop the mindset, communication skills, "
-  "confidence and connections needed to unlock their potential and create value.")}
+  "Mindset, communication, confidence, connection.")}
 <section class="section"><div class="wrap">
 <div class="section-head"><p class="eyebrow">Our three learning pillars</p>
 <h2>Think. Write. Connect.</h2></div>
@@ -1379,12 +1336,10 @@ once confirmed. Certificate information will be stated on the program page where
 <div class="grid cols-2">
 <article class="card"><span class="badge green">Free programs</span>
 <h3>Start without a fee</h3>
-<p>Free programs are open for direct registration once announced. Confirmed details appear on the
-program page before registration opens.</p></article>
+<p>Open for registration once announced.</p></article>
 <article class="card"><span class="badge">Paid programs</span>
 <h3>Go deeper</h3>
-<p>For paid programs, the confirmed fee and payment instructions are provided through official
-Academy channels only. No fee is charged on this test website.</p></article>
+<p>Fees and payment details come through official channels only.</p></article>
 </div>
 </div></section>
 <section class="section tint"><div class="wrap narrow">
@@ -1402,31 +1357,27 @@ Academy channels only. No fee is charged on this test website.</p></article>
 
 def spark_body():
     experiences = ["Writing challenges", "Creative writing prompts",
-                   "Personal development conversations", "Peer learning and engagement",
+                   "Growth conversations", "Peer learning",
                    "Community showcases", "Constructive feedback",
-                   "Networking and collaboration", "Learning opportunities",
+                   "Networking", "Learning opportunities",
                    "Meaningful discussions"]
     cards = "".join(
-        f'<article class="card"><span class="badge green">Spark Trybe</span><h3>{e}</h3></article>'
+        f'<article class="card"><h3>{e}</h3></article>'
         for e in experiences)
     return f"""
 {page_hero("Spark Trybe", "Find your people. Develop your voice. Grow together.",
-  "The community within WryteSpark Academy for writers, thinkers and individuals committed to "
-  "intentional growth.")}
+  "For writers and thinkers committed to growth.")}
 <section class="section"><div class="wrap split">
 <div>
 <p class="eyebrow">Community introduction</p>
 <h2>A space to learn and become</h2>
-<p class="lead">It is a space to learn, share ideas, explore perspectives and build the confidence
-to express yourself.</p>
-<p>Through challenges, conversations and meaningful connections, we encourage one another to think
-deeply, write consistently and keep becoming.</p>
+<p class="lead">Learn, share ideas, and build confidence to express yourself.</p>
 <div class="btn-row">
 <a class="btn" href="register.html" data-community-join data-preselect="Spark Trybe Community">Join Spark Trybe</a>
 <a class="btn secondary" href="blog.html">Read Writing Friday</a>
 </div>
 <p class="hint" id="community-link-note" style="margin-top:14px">
-The official community link will be published here once confirmed.</p>
+Official community link coming once confirmed.</p>
 </div>
 {img("community")}
 </div></section>
@@ -1441,11 +1392,8 @@ The official community link will be published here once confirmed.</p>
 <div class="quote-band">
 <p class="eyebrow">Our signature challenge</p>
 <h2>The Spark Tribe Challenge</h2>
-<p>An intentional writing challenge designed to encourage critical thinking, creativity,
-self-expression, consistency and meaningful communication.</p>
-<p>The challenge provides participants with opportunities to explore different perspectives,
-experiment with different forms of writing and develop their unique voices.</p>
-<p>Editions and dates will be announced here and on Events.</p>
+<p>A writing challenge for thinking, creativity, consistency and voice.</p>
+<p>Editions announced here and on Events.</p>
 </div>
 {img("desk")}
 </div></section>
@@ -1454,8 +1402,6 @@ experiment with different forms of writing and develop their unique voices.</p>
 <div>
 <p class="eyebrow">Join the community</p>
 <h2>Grow with people who understand your journey</h2>
-<p class="lead">Growth becomes more meaningful when you have people who understand your journey and
-challenge you to become better.</p>
 <div class="btn-row">
 <a class="btn" href="register.html" data-community-join data-preselect="Spark Trybe Community">Join Spark Trybe</a>
 <a class="btn secondary" href="events.html">Explore Events</a>
@@ -1468,10 +1414,10 @@ challenge you to become better.</p>
 <li>Be kind &mdash; critique ideas, never people.</li>
 <li>Share honestly; credit the work of others.</li>
 <li>Encourage fellow members. Growth is shared.</li>
-<li>Keep community conversations inside the community.</li>
-<li>Show up consistently. Small effort builds voices.</li>
+<li>Keep Trybe conversations inside.</li>
+<li>Show up consistently.</li>
 </ul>
-<p class="hint" style="margin-top:14px">Approved community guidelines will be published before the link opens.</p>
+<p class="hint" style="margin-top:14px">Guidelines published before the link opens.</p>
 </div>
 </div></section>
 """
@@ -1485,8 +1431,8 @@ def events_body():
         ("Workshops", "Practical, hands-on learning."),
         ("Masterclasses", "Deep dives that build real skill."),
         ("Writing Challenges", "Including the Spark Tribe Challenge."),
-        ("Community Conversations", "Meaningful discussions inside Spark Trybe."),
-        ("Training Sessions", "Structured learning for groups and teams."),
+        ("Community Conversations", "Inside Spark Trybe."),
+        ("Training Sessions", "For groups and teams."),
         ("Special Learning Events", "Occasions designed to spark growth."),
     ]
     cards = "".join(f'<article class="card"><span class="badge blue">{name}</span><p>{desc}</p></article>'
@@ -1501,13 +1447,11 @@ def events_body():
 {img("events", "band-img")}
 <div class="section-head" style="margin-top:30px"><p class="eyebrow">Upcoming events</p>
 <h2>Learn, exchange ideas, connect</h2>
-<p class="lead">At WryteSpark Academy, we create opportunities for individuals to learn, exchange
-ideas, connect and explore meaningful conversations through events designed to inspire growth and
-transformation.</p></div>
+<p class="lead">Learn, exchange ideas, connect.</p></div>
 <div id="custom-events" class="grid cols-3"></div>
 <div class="empty-state" id="events-empty">
 <h3>Upcoming events will be announced here</h3>
-<p>Dates, times, speakers, venues and registration deadlines appear here once confirmed.</p>
+<p>Dates and speakers appear once confirmed.</p>
 <div class="btn-row">
 <a class="btn" href="events.html#upcoming">Explore Upcoming Events</a>
 <a class="btn secondary" href="register.html" data-preselect="Events">Register for This Event</a>
@@ -1523,19 +1467,17 @@ transformation.</p></div>
 <div>
 <p class="eyebrow">Past events</p>
 <h2>Relive the moments</h2>
-<p class="lead">Previous events will be documented here with highlights and takeaways, once approved
-materials are available.</p>
-<ul class="chips">{past_chips}</ul>
+<p class="lead">Highlights and takeaways, once approved.</p>
 </div>
 <div class="empty-state">
 <h3>Past event archive &mdash; coming soon</h3>
-<p>No past events are published yet. Approved photographs, summaries and recordings will appear here.</p>
+<p>Approved photos and summaries will appear here.</p>
 </div>
 </div></section>
 <section class="section tint"><div class="wrap narrow">
 <p class="eyebrow">Host or collaborate</p>
 <h2>Bring WryteSpark to your community</h2>
-<p class="lead">Speaking, training or collaboration? We would love to hear from you.</p>
+<p class="lead">Speaking, training or collaboration?</p>
 <div class="btn-row"><a class="btn secondary" href="contact.html">Contact Us</a></div>
 </div></section>
 """
@@ -1552,21 +1494,20 @@ def blog_body():
         f'aria-pressed="{"true" if c == "All" else "false"}">{c}</button>'
         for c in categories)
     resources = ["Writing guides", "Templates", "Journaling prompts", "Worksheets",
-                 "Recommended books", "Downloadable educational materials", "Writing frameworks",
-                 "Personal development resources", "Recommended learning tools"]
+                 "Recommended books", "Downloads", "Writing frameworks",
+                 "Growth resources", "Learning tools"]
     resource_cards = "".join(f"""<article class="resource-tile"><span class="num">{i:02d}</span>
-<h3>{r}</h3><span class="soon">Coming soon</span>
-<button type="button" class="btn small ghost" disabled>Download Resource</button></article>"""
+<h3>{r}</h3>
+<button type="button" class="btn small ghost" disabled>Download</button></article>"""
                              for i, r in enumerate(resources, 1))
     return f"""
 {page_hero("Blog &amp; Resources", "Ideas worth thinking about. Lessons worth applying.",
-  "Practical lessons on writing, thinking and intentional growth.", slim=True)}
+  "Writing, thinking, growth.", slim=True)}
 <section class="section" style="padding-top:36px"><div class="wrap">
 <div class="wf-banner">
 <div class="inner">
 <p class="eyebrow">Writing Friday</p>
 <h2>Write with clarity, confidence and intention.</h2>
-<p>Practical lessons and honest reflections, every week.</p>
 <a class="btn small" href="blog.html#resources">Explore Resources</a>
 </div>
 {img("desk", "wf-img")}
@@ -1583,12 +1524,12 @@ def blog_body():
 <div id="custom-articles" class="grid cols-3" style="margin-top:18px"></div>
 <div class="empty-state" id="blog-none" style="display:none;margin-top:18px">
 <h3>No articles match</h3>
-<p>Try a different word, or clear the filter.</p>
+<p>Try another word.</p>
 </div>
 </div></section>
 <section class="section tint" id="resources"><div class="wrap">
 <div class="section-head"><p class="eyebrow">Resource centre</p>
-<h2>Tools to help you grow</h2></div>
+<h2>Tools to help you grow</h2><p class="lead">Coming soon.</p></div>
 <div class="resource-grid">{resource_cards}</div>
 </div></section>
 """
@@ -1628,7 +1569,7 @@ def founder_body():
 <div class="card">
 <span class="badge">Coming soon</span>
 <h3>Meet the Founder</h3>
-<p>This page is ready for the founder&rsquo;s story, photograph and message. Content will be added once provided.</p>
+<p>Story, photograph and message coming once provided.</p>
 <div class="btn-row"><a class="btn secondary" href="about.html">About the Academy</a>
 <a class="btn" href="contact.html">Contact Us</a></div>
 </div>
@@ -1637,37 +1578,33 @@ def founder_body():
 
 def impact_body():
     areas = [
-        ("Participant Testimonials", "Words from participants, shared with permission."),
-        ("Success Stories", "Journeys of growth through our programs and community."),
-        ("Participants Trained", "Verified training numbers, published once confirmed."),
+        ("Participant Testimonials", "Shared with permission."),
+        ("Success Stories", "Journeys of growth."),
+        ("Participants Trained", "Verified numbers only."),
         ("Programs Completed", "Completed cohorts and learning experiences."),
-        ("Community Growth", "How Spark Trybe is growing and connecting."),
+        ("Community Growth", "Spark Trybe, growing."),
         ("Writing Transformations", "Before-and-after growth in voice and clarity."),
-        ("Participant Achievements", "Milestones worth celebrating, with permission."),
-        ("Before-and-After Writing Samples", "Real writing samples, published only with permission."),
+        ("Participant Achievements", "Milestones, with permission."),
+        ("Before-and-After Writing Samples", "Only with permission."),
         ("Impact Reports", "Documented transformation across the Academy."),
     ]
     cards = "".join(f"""<article class="card"><span class="badge">Coming soon</span>
 <h3>{name}</h3><p>{desc}</p></article>""" for name, desc in areas)
     return f"""
 {page_hero("Testimonials &amp; Impact", "Growth you can see. Impact you can feel.",
-  "Documenting the transformation created through WryteSpark Academy&rsquo;s programs, challenges "
-  "and learning experiences.")}
+  "Transformation, documented.")}
 <section class="section"><div class="wrap">
 {img("community", "band-img")}
 <div class="notice info" style="margin-top:24px"><strong>Genuine and verified only.</strong>
-All testimonials, statistics and participant stories must be genuine and verified before publication.
-Nothing on this page is invented &mdash; each section fills in as approved stories and figures are
-confirmed.</div>
+Nothing here is invented.</div>
 <div class="section-head" style="margin-top:28px"><p class="eyebrow">What will live here</p>
-<h2>Transformation, documented</h2></div>
+<h2>Coming soon</h2></div>
 <div class="grid cols-3">{cards}</div>
 </div></section>
 <section class="section tint"><div class="wrap narrow">
 <p class="eyebrow">Your story matters</p>
 <h2>Be part of the impact</h2>
-<p class="lead">Join a program or the Spark Trybe community, grow your voice, and one day your story
-could encourage someone else to begin.</p>
+<p class="lead">Grow your voice. Encourage someone else.</p>
 <div class="btn-row"><a class="btn" href="register.html">Register for a Program</a>
 <a class="btn secondary" href="contact.html">Share Your Story</a></div>
 </div></section>
@@ -1678,29 +1615,21 @@ could encourage someone else to begin.</p>
 def register_body():
     return """
 """ + page_hero("Register", "Register for a Program",
-  "Tell us what you want to grow in. Be first to hear when your program opens.") + """
+  "Be first to hear when your program opens.") + """
 <section class="section"><div class="wrap split">
 <div>
 <p class="eyebrow">Before you register</p>
 <h2>Your next step starts here</h2>
-<p class="lead">Think, Write and Connect pathways are being prepared. Register now to receive
-confirmed details first.</p>
-<ul class="check-list">
-<li>Free and paid programs, listed with confirmed details.</li>
-<li>Payment instructions only through official Academy channels.</li>
-<li>Your details are used only for your registration.</li>
-</ul>
+<p class="lead">Pathways are being prepared. Register for details first.</p>
+<p>Free and paid programs. Payment via official channels only.</p>
 <img class="split-img" data-img="desk" src="images/desk.jpg" alt="A notebook, pen and coffee on a writer&rsquo;s desk" loading="lazy" decoding="async" style="margin-top:20px">
-<div class="notice test"><strong>Test mode:</strong> this preview is for testing. Submissions are saved
-only on this device &mdash; email confirmations and payments are not connected yet.</div>
+<div class="notice test"><strong>Test mode:</strong> saved on this device only. Email and payment not connected yet.</div>
 </div>
 <div class="form-card">
 <div class="notice error" id="registration-closed" style="display:none" role="alert">
 <strong>Registration is currently closed.</strong> Please check back soon, or contact the Academy.</div>
 <div class="notice success" id="register-success" style="display:none" role="status">
-<strong>You&rsquo;re registered!</strong> Thank you for choosing to grow with WryteSpark Academy.
-Please check your email for the next steps. <em>(Test mode: no email is sent yet; your submission was
-saved on this device only.)</em></div>
+<strong>You&rsquo;re registered!</strong> <em>(Test mode: saved on this device only.)</em></div>
 <form id="register-form" data-validate novalidate>
 <div class="field"><label for="reg-name">Full name *</label>
 <input type="text" id="reg-name" name="full-name" autocomplete="name" required>
@@ -1733,20 +1662,16 @@ saved on this device only.)</em></div>
 <label class="radio-pill"><input type="radio" name="program-type" value="Paid program">Paid program</label>
 <label class="radio-pill"><input type="radio" name="program-type" value="Not sure">Not sure</label>
 </div></div>
-<div class="notice info" id="paid-note" style="display:none">For paid programs, the confirmed fee and
-payment instructions will be sent by the Academy through official channels. No payment is taken on this
-test page.</div>
+<div class="notice info" id="paid-note" style="display:none">Fee and payment details come through official channels. No payment here.</div>
 <div class="field"><label for="reg-reason">Why do you want to join? *</label>
-<textarea id="reg-reason" name="reason" required placeholder="Tell us your goal in a few sentences&hellip;"></textarea>
+<textarea id="reg-reason" name="reason" required placeholder="Your goal, briefly&hellip;"></textarea>
 <p class="error-text">Please tell us briefly why you want to join.</p></div>
 <div class="field"><div class="check-field">
 <input type="checkbox" id="reg-consent" name="consent" required>
-<label for="reg-consent" style="font-weight:600">I consent to WryteSpark Academy storing my details to
-manage my registration and contact me about its programs. *</label>
+<label for="reg-consent" style="font-weight:600">I consent to WryteSpark Academy storing my details for registration. *</label>
 </div><p class="error-text">Please give your consent so we can process your registration.</p></div>
 <button class="btn" type="submit" id="reg-submit" style="width:100%">Register for a Program</button>
-<p class="hint" style="color:var(--muted);font-size:.88rem;margin-top:12px">Test mode: saved on this
-device only. Email and payment are not connected yet.</p>
+<p class="hint" style="color:var(--muted);font-size:.88rem;margin-top:12px">Test mode: this device only.</p>
 </form>
 </div>
 </div></section>
@@ -1766,26 +1691,22 @@ def contact_body():
         for c in channels)
     return f"""
 {page_hero("Contact Us", "Let&rsquo;s start a meaningful conversation.",
-  "Have a question, an idea, a partnership proposal or an opportunity to collaborate? "
-  "We would love to hear from you.")}
+  "Questions, ideas, partnerships &mdash; talk to us.")}
 <section class="section"><div class="wrap split">
 <div>
 <p class="eyebrow">Areas of enquiry</p>
 <h2>How can we help?</h2>
 <img class="split-img" data-img="reading" src="images/reading.jpg" alt="A young woman reading and writing with focus" loading="lazy" decoding="async">
-<ul class="chips" style="margin-top:18px">{chips}</ul>
 <div class="card" style="margin-top:20px">
 <h3>Official contact information</h3>
 <ul class="contact-list">{contact_list}</ul>
-<p class="hint" style="margin-top:10px">Official channels will be published here once confirmed.
-Until then, please use the form.</p>
+<p class="hint" style="margin-top:10px">Published once confirmed. Use the form for now.</p>
 </div>
-<p style="margin-top:16px">Looking for answers first? <a href="programs.html#faq">Read our FAQs</a>.</p>
+<p style="margin-top:16px"><a href="programs.html#faq">Read our FAQs</a> first.</p>
 </div>
 <div class="form-card">
 <div class="notice success" id="contact-success" style="display:none" role="status">
-<strong>Message received.</strong> Thank you for reaching out to WryteSpark Academy.
-<em>(Test mode: saved on this device only; email is not connected yet.)</em></div>
+<strong>Message received.</strong> <em>(Test mode: this device only.)</em></div>
 <form id="contact-form" data-validate novalidate>
 <div class="field"><label for="contact-name">Full name *</label>
 <input type="text" id="contact-name" name="name" autocomplete="name" required>
@@ -1805,8 +1726,7 @@ Until then, please use the form.</p>
 <textarea id="contact-message" name="message" required placeholder="Write your message&hellip;"></textarea>
 <p class="error-text">Please write your message.</p></div>
 <button class="btn" type="submit" style="width:100%">Send Message</button>
-<p class="hint" style="color:var(--muted);font-size:.88rem;margin-top:12px">Test mode: saved on this
-device only. Email is not connected yet.</p>
+<p class="hint" style="color:var(--muted);font-size:.88rem;margin-top:12px">Test mode: this device only.</p>
 </form>
 </div>
 </div></section>
@@ -1816,33 +1736,23 @@ device only. Email is not connected yet.</p>
 def privacy_body():
     return """
 """ + page_hero("Legal", "Privacy Policy",
-  "How WryteSpark Academy handles your information. Draft for review before launch.") + """
+  "How we handle your information. Draft.") + """
 <section class="section"><div class="wrap narrow prose">
-<div class="notice test"><strong>Draft:</strong> this page is a working draft. It should receive
-appropriate legal review and be approved by the Academy before the website launches.</div>
+<div class="notice test"><strong>Draft:</strong> for legal review before launch.</div>
 <h2>What we collect</h2>
-<p>When you register for a program or contact us, we collect the details you provide: your name, email
-address, phone/WhatsApp number, location, participant category, program choice and the reason you give
-for joining.</p>
+<p>The details you give us: name, email, phone, location and program choice.</p>
 <h2>Why we collect it</h2>
-<p>We use your information to manage your registration, communicate program details, respond to
-enquiries and improve our learning experiences. We do not sell your personal information.</p>
+<p>To manage registration and reply to you. We never sell your information.</p>
 <h2>Consent</h2>
-<p>Registration requires your consent to store and use your details for the purposes above. You may
-withdraw consent by contacting the Academy, subject to any records we must keep by law.</p>
+<p>Registration needs your consent. Withdraw it anytime via Contact.</p>
 <h2>Sharing</h2>
-<p>Your information is shared only with authorised Academy administrators and, where necessary, service
-providers who help us run programs (for example email or payment providers once connected), under
-appropriate safeguards.</p>
+<p>Only authorised administrators and necessary service providers.</p>
 <h2>Security</h2>
-<p>The live website will use HTTPS, protected administrative access and responsible data handling.
-Participant records are accessible only to authorised administrators.</p>
+<p>HTTPS and protected admin access on the live site.</p>
 <h2>Your rights</h2>
-<p>You may request access to, correction of, or deletion of your personal information by contacting the
-Academy through the <a href="contact.html">Contact page</a>.</p>
+<p>Request access, correction or deletion via <a href="contact.html">Contact</a>.</p>
 <h2>Test version note</h2>
-<p>In this test version, form submissions are stored only in your own browser on your device. Nothing
-is sent to the Academy or any third party.</p>
+<p>Test version: submissions stay in your browser. Nothing is sent.</p>
 </div></section>
 """
 
@@ -1850,29 +1760,21 @@ is sent to the Academy or any third party.</p>
 def terms_body():
     return """
 """ + page_hero("Legal", "Terms of Use",
-  "The terms for using the WryteSpark Academy website. Draft for review before launch.") + """
+  "Using this website. Draft.") + """
 <section class="section"><div class="wrap narrow prose">
-<div class="notice test"><strong>Draft:</strong> this page is a working draft. Registration terms,
-refund/cancellation policy and certificate policy will be added only after the Academy confirms them,
-and the page should receive appropriate legal review before launch.</div>
+<div class="notice test"><strong>Draft:</strong> refund and certificate policies added once confirmed.</div>
 <h2>About this website</h2>
-<p>This website presents WryteSpark Academy, its programs, community, events and resources. Content is
-provided for information and learning.</p>
+<p>Our programs, community, events and resources.</p>
 <h2>Programs and registration</h2>
-<p>Program details &mdash; including curriculum, schedule, format and any fee &mdash; are confirmed on
-each program page before registration opens. Registering your interest does not guarantee a place in a
-program.</p>
+<p>Details are confirmed before registration opens. Interest does not guarantee a place.</p>
 <h2>Payments</h2>
-<p>Where a program is paid, the confirmed fee and payment instructions will be provided through
-official Academy channels. Do not make payments to unverified accounts or individuals.</p>
+<p>Paid programs: fees via official channels only. Never pay unverified accounts.</p>
 <h2>Community conduct</h2>
-<p>Members of Spark Trybe are expected to follow the community guidelines published on the
-<a href="spark-trybe.html">Spark Trybe page</a>. The Academy may remove members who repeatedly violate them.</p>
+<p>Follow the <a href="spark-trybe.html">Spark Trybe</a> guidelines, or risk removal.</p>
 <h2>Content</h2>
-<p>Articles and resources on this website belong to WryteSpark Academy or their credited authors.
-You may share links to them; please do not republish full content without permission.</p>
+<p>Share links freely. Do not republish without permission.</p>
 <h2>Changes</h2>
-<p>These terms may be updated as the Academy grows. The version published on this page applies.</p>
+<p>These terms may change. This page applies.</p>
 </div></section>
 """
 
@@ -2060,7 +1962,7 @@ FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
 
 
 def head(title, desc, ld=None, inline_css=False, noindex=False):
-    style = f"<style>{css_text(embed_fonts=True)}</style>" if inline_css else '<link rel="stylesheet" href="styles.css?v=5">'
+    style = f"<style>{css_text(embed_fonts=True)}</style>" if inline_css else '<link rel="stylesheet" href="styles.css?v=6">'
     robots = '<meta name="robots" content="noindex,nofollow">' if noindex else '<meta name="robots" content="index,follow">'
     ld_tag = ""
     if ld:
@@ -2092,7 +1994,7 @@ def render_static(slug, title, desc, body_fn, active, ld):
             + "\n<body>\n" + header(active)
             + '\n<main id="main">\n' + body_fn() + "\n</main>\n"
             + footer()
-            + '\n<script src="app.js?v=5" defer></script>\n</body>\n</html>\n')
+            + '\n<script src="app.js?v=6" defer></script>\n</body>\n</html>\n')
 
 
 LINK_RE = re.compile(r'href="([a-z0-9-]+)\.html(?:#([a-z0-9-]+))?"')
