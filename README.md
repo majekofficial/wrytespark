@@ -2,8 +2,7 @@
 
 **Think. Write. Connect.**
 
-The WryteSpark Academy website, prepared for the founder to review through a
-GitHub Pages link. This repository (name: `wrytespark`) holds a **text-only
+The WryteSpark Academy website, live on Netlify (main link https://wrytespark.netlify.app), code stored on GitHub. This repository (name: `wrytespark`) holds a **text-only
 export**: the Montserrat font and the photos are inlined as data URIs inside
 `styles.css` and the HTML pages, so the site works standalone on GitHub
 Pages with no separate binary files. `index.html` is the homepage;
@@ -21,27 +20,22 @@ Open the GitHub Pages link for this repository
 (Settings > Pages > deploy from branch, root folder, if it is not on yet).
 Tap through: Home, About, Programs, Spark Trybe, Events, Blog (search +
 filter work), the three Writing Friday articles, Testimonials & Impact,
-Contact, Register, Privacy, Terms, and Admin (footer link).
+Contact, Register, Privacy and Terms.
 
-## What's real vs test-mode
+## What's real now
 
 **Real now:** all public pages and copy from the brief, Think/Write/Connect
 program pathways, Spark Trybe + Spark Tribe Challenge + Writing Friday,
 Testimonials & Impact (verified-only placeholders), three original articles
-with search/filter across the nine blog categories, form validation,
-registration open/closed toggle, CSV export, add program/event/article
-workflow.
-
-**Test-mode only (on-device, localStorage):** form submissions, the admin
-dashboard, the community link and added content are saved only in the
-browser on that device. There is **no login, no server, no email and no
-payment** yet — the pages say so plainly. Real admin access needs a
-backend/CMS; email confirmations need an email service; paid programs need
-a payment provider.
+with search/filter across the nine blog categories, and form validation.
+Contact + Registration submit through **Netlify Forms** on the main link
+(https://wrytespark.netlify.app); submissions appear in the Netlify
+dashboard and can notify wrytesparkacademy@gmail.com. On GitHub Pages /
+local preview the forms cannot submit and show the brand email instead.
+No payment is taken on the site yet.
 
 **Deliberately not invented:** testimonials, participant numbers, fees,
-dates/schedules, facilitator names, founder story/photo, official
-email/social/WhatsApp links, refund/certificate policies. Where the brief
+dates/schedules, facilitator names, founder story/photo, official social/WhatsApp links, refund/certificate policies. Where the brief
 had no confirmed content, the site shows honest "coming soon / to be
 confirmed" states.
 
@@ -52,19 +46,19 @@ confirmed" states.
 3. Founder story, biography and approved photo for the About page.
 4. Launch programs: titles, curriculum, level, format, schedule/duration,
    fees, facilitators, registration deadlines, free vs paid.
-5. Official contact details (email, WhatsApp, LinkedIn, Instagram,
-   Facebook — shown as "To be provided") and the Spark Trybe community link.
+5. Official WhatsApp, LinkedIn, Instagram and Facebook links (shown as
+   "Coming soon"; brand email wrytesparkacademy@gmail.com is live) and the
+   Spark Trybe community link.
 6. Domain name (then update `sitemap.xml` / `robots.txt` placeholders).
 7. Payment provider + refund/cancellation/certificate policies.
-8. Email service for registration confirmations and notifications.
-9. Backend/CMS hosting for real admin login and the participant database,
-   and who manages registrations, content, enquiries and payments.
+8. Enable Netlify form email notifications to wrytesparkacademy@gmail.com.
+9. Who manages Netlify form submissions, content, enquiries and payments.
 10. Approved testimonials, success stories, event photos and verified
     impact figures (genuine and verified only, with permission).
 11. Legal review of the Privacy Policy / Terms drafts.
 12. Launch year / participant target year confirmation.
 13. Resource Centre downloads (guides, templates, prompts, worksheets,
-    books, frameworks) — download buttons stay "coming soon" until then.
+    books, frameworks) — labelled "Coming soon" until then.
 14. Approved past-event materials for the Events archive.
 
 Photos are **stock placeholders** (free-licence Pexels/Unsplash) until

@@ -400,8 +400,8 @@ button.card-link{background:none;border:0;border-bottom:1px solid var(--orange);
 .cta-band .eyebrow::after{content:"";width:26px;height:1px;background:var(--orange);flex:0 0 auto}
 .cta-band h2{color:#fff;max-width:640px;margin-left:auto;margin-right:auto}
 .cta-band p{color:#c3d2ec;max-width:560px;margin-left:auto;margin-right:auto;font-size:.97rem;line-height:1.5}
+.honeypot{display:none!important}
 .notice{border-radius:16px;padding:13px 15px;margin:16px 0;font-size:.92rem;line-height:1.45}
-.notice.test{background:var(--warn-bg);border:1px solid #ecd28a;color:#5f4700}
 .notice.info{background:var(--blue-50);border:1px solid var(--blue-100)}
 .notice.success{background:var(--ok-bg);border:1px solid #a9dec2;color:#084d2b}
 .notice.error{background:var(--err-bg);border:1px solid #f3b8b4;color:#7a1712}
@@ -453,20 +453,6 @@ details.faq p{color:var(--muted);margin-top:9px;font-size:.94rem;line-height:1.5
 .prose p{margin-bottom:.9em}
 .prose h2{font-size:1.35rem;line-height:1.25;margin-top:1.4em}
 .prose li{margin-bottom:.3em}
-
-/* Admin */
-.admin-stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:22px}
-.stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center;box-shadow:none}
-.stat .num{font-family:var(--font-display);font-size:1.55rem;font-weight:600;color:var(--blue-950);display:block;line-height:1.15}
-.stat .lbl{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
-.table-wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
-table{border-collapse:collapse;width:100%;min-width:620px;font-size:.88rem;line-height:1.45}
-th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:var(--blue-50);color:var(--blue-950);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em}
-.record-list{list-style:none;margin:0;padding:0}
-.record-list li{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;font-size:.94rem;line-height:1.5}
-.record-list .meta{font-size:.82rem;color:var(--muted)}
-.admin-tools{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 22px}
 
 /* Footer */
 .site-footer{background:var(--blue-950);color:#c3d2ec}
@@ -646,12 +632,6 @@ details.faq p{margin:0;padding:0 38px 17px 2px;font-size:.93rem;line-height:1.5}
 JS = r"""
 (function(){
 "use strict";
-var LS={reg:"ws_registrations",msg:"ws_messages",settings:"ws_settings",custom:"ws_custom"};
-function read(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback;}catch(e){return fallback;}}
-function write(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch(e){}}
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function settings(){var s=read(LS.settings,{});if(typeof s.registrationOpen!=="boolean")s.registrationOpen=true;if(!s.communityLink)s.communityLink="";return s;}
-function custom(){var c=read(LS.custom,{});c.programs=c.programs||[];c.events=c.events||[];c.articles=c.articles||[];return c;}
 function $(sel,root){return (root||document).querySelector(sel);}
 function $$(sel,root){return Array.prototype.slice.call((root||document).querySelectorAll(sel));}
 
@@ -685,7 +665,6 @@ function route(){
   sessionStorage.removeItem("ws_scrollto");
   if(scrollId){var el=document.getElementById(scrollId);if(el&&el.scrollIntoView){el.scrollIntoView();return;}}
   window.scrollTo(0,0);
-  renderAdmin();
 }
 window.addEventListener("hashchange",route);
 $$("[data-scrollto]").forEach(function(a){a.addEventListener("click",function(){
@@ -695,73 +674,8 @@ $$("[data-scrollto]").forEach(function(a){a.addEventListener("click",function(){
 
 /* Program preselect from "Register your interest" buttons */
 $$("[data-preselect]").forEach(function(a){a.addEventListener("click",function(){
-  sessionStorage.setItem("ws_preselect",a.getAttribute("data-preselect"));
+  sessionStorage.setItem("ws_preselect",a.getAttribute("data-preselect"));applyPreselect();
 });});
-
-/* Community join buttons use admin-set link when available */
-function wireCommunity(){
-  var link=settings().communityLink;
-  $$("[data-community-join]").forEach(function(a){
-    if(link){a.setAttribute("href",link);a.setAttribute("target","_blank");a.setAttribute("rel","noopener");}
-  });
-  var note=$("#community-link-note");
-  if(note&&link)note.textContent="The button above opens the official Spark Trybe community link.";
-}
-
-/* Custom (admin-added) content rendering */
-function programCard(p){
-  return '<article class="card"><span class="badge">Coming soon</span><h3>'+esc(p.title)+'</h3>'+
-  '<p>'+esc(p.description)+'</p><p class="article-meta">'+esc(p.category||"Program")+'</p>'+
-  '<p><a class="btn small" href="'+regHref()+'" data-preselect="'+esc(p.title)+'">Register your interest</a></p></article>';
-}
-function eventCard(e){
-  return '<article class="card"><span class="badge blue">'+esc(e.category||"Event")+'</span><h3>'+esc(e.title)+'</h3>'+
-  '<p>'+esc(e.description)+'</p><p class="article-meta">'+esc(e.when||"Date to be announced")+'</p>'+
-  '<p><a class="btn small secondary" href="'+regHref()+'">Register for this event</a></p></article>';
-}
-function articleCard(a,idx){
-  var search=(a.title+" "+a.category+" "+a.excerpt).toLowerCase();
-  var src=(window.__WS_IMGS&&window.__WS_IMGS.desk)?window.__WS_IMGS.desk:"images/desk.jpg";
-  return '<article class="card img-card blog-card" data-category="'+esc(a.category)+'" data-search="'+esc(search)+'">'+
-  '<img class="card-img" src="'+src+'" alt="A notebook, pen and coffee on a writer\u2019s desk" loading="lazy">'+
-  '<div class="card-body"><p class="article-meta">'+esc(a.category)+'</p><h3>'+esc(a.title)+'</h3>'+
-  '<p><button type="button" class="card-link" data-read-custom="'+idx+'">Read &rarr;</button></p></div></article>';
-}
-function regHref(){return pages.length?"#/register":"register.html";}
-function renderCustom(){
-  var c=custom();
-  var pc=$("#custom-programs");if(pc)pc.innerHTML=c.programs.map(programCard).join("");
-  var ec=$("#custom-events");if(ec){ec.innerHTML=c.events.map(eventCard).join("");
-    var empty=$("#events-empty");if(empty&&c.events.length)empty.style.display="none";}
-  var bc=$("#custom-articles");if(bc)bc.innerHTML=c.articles.map(articleCard).join("");
-  $$("[data-read-custom]").forEach(function(b){b.addEventListener("click",function(){
-    var a=custom().articles[Number(b.getAttribute("data-read-custom"))];if(!a)return;
-    openDialog('<span class="badge">Writing Friday</span><h2>'+esc(a.title)+'</h2>'+
-      '<p class="article-meta">'+esc(a.category)+' &middot; WryteSpark Academy</p>'+
-      a.body.split(/\n\s*\n/).map(function(par){return "<p>"+esc(par)+"</p>";}).join(""));
-  });});
-  $$("[data-preselect]").forEach(function(a){a.addEventListener("click",function(){
-    sessionStorage.setItem("ws_preselect",a.getAttribute("data-preselect"));applyPreselect();
-  });});
-}
-
-/* Dialog */
-var backdrop=null;
-function openDialog(htmlContent){
-  if(!backdrop){
-    backdrop=document.createElement("div");backdrop.className="dialog-backdrop";
-    backdrop.innerHTML='<div class="dialog" role="dialog" aria-modal="true"><div class="close-row">'+
-      '<button type="button" class="btn small ghost" id="dialog-close">Close ✕</button></div><div id="dialog-body"></div></div>';
-    document.body.appendChild(backdrop);
-    backdrop.addEventListener("click",function(e){if(e.target===backdrop)closeDialog();});
-    $("#dialog-close",backdrop).addEventListener("click",closeDialog);
-    document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDialog();});
-  }
-  $("#dialog-body",backdrop).innerHTML=htmlContent;
-  backdrop.classList.add("open");
-  $("#dialog-close",backdrop).focus();
-}
-function closeDialog(){if(backdrop)backdrop.classList.remove("open");}
 
 /* FAQ accordion: one open at a time */
 $$("details.faq").forEach(function(d){d.addEventListener("toggle",function(){
@@ -773,7 +687,7 @@ var blogSearch=$("#blog-search"),activeFilter="All";
 function applyBlogFilter(){
   var q=blogSearch?blogSearch.value.trim().toLowerCase():"";
   var visible=0;
-  $$("#blog-grid .blog-card,.featured-card,#custom-articles .blog-card").forEach(function(card){
+  $$("#blog-grid .blog-card,.featured-card").forEach(function(card){
     var okCat=activeFilter==="All"||card.getAttribute("data-category")===activeFilter;
     var okQ=!q||(card.getAttribute("data-search")||"").indexOf(q)>-1;
     var show=okCat&&okQ;card.style.display=show?"":"none";if(show)visible++;
@@ -804,6 +718,7 @@ function validateField(field){
 function validateForm(form){
   var ok=true,first=null;
   $$("input,select,textarea",form).forEach(function(f){
+    if(f.name==="bot-field"||f.type==="hidden")return;
     if(!validateField(f)){ok=false;if(!first)first=f;}
   });
   if(first)first.focus();
@@ -816,6 +731,29 @@ $$("form[data-validate]").forEach(function(form){
   });
 });
 
+/* Netlify Forms submission (main link: wrytespark.netlify.app).
+   On GitHub Pages / local preview the POST cannot succeed, so we show
+   the brand email instead of pretending it sent. */
+function submitNetlify(form,successId,errorId){
+  var success=$(successId),error=$(errorId);
+  var submit=form.querySelector('button[type="submit"]');
+  var original=submit?submit.textContent:"";
+  if(success)success.style.display="none";
+  if(error)error.style.display="none";
+  if(submit){submit.disabled=true;submit.textContent="Sending…";}
+  var body=new URLSearchParams(new FormData(form)).toString();
+  fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body})
+    .then(function(res){
+      if(!res.ok)throw new Error("submit failed");
+      form.reset();
+      if(success){success.style.display="block";success.scrollIntoView&&success.scrollIntoView({block:"center"});}
+    })
+    .catch(function(){
+      if(error){error.style.display="block";error.scrollIntoView&&error.scrollIntoView({block:"center"});}
+    })
+    .then(function(){if(submit){submit.disabled=false;submit.textContent=original;}});
+}
+
 /* Registration */
 var regForm=$("#register-form");
 function applyPreselect(){
@@ -824,14 +762,8 @@ function applyPreselect(){
   for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===want){sel.selectedIndex=i;return;}}
   var opt=document.createElement("option");opt.value=want;opt.textContent=want;sel.appendChild(opt);sel.value=want;
 }
-function applyRegistrationState(){
-  var open=settings().registrationOpen;
-  var closed=$("#registration-closed"),submit=$("#reg-submit");
-  if(closed)closed.style.display=open?"none":"block";
-  if(submit){submit.disabled=!open;submit.textContent=open?"Register for a Program":"Registration Closed";}
-}
 if(regForm){
-  applyPreselect();applyRegistrationState();
+  applyPreselect();
   var typeRadios=$$('input[name="program-type"]',regForm);
   function syncPaidNote(){
     var checked=$('input[name="program-type"]:checked',regForm);
@@ -841,18 +773,9 @@ if(regForm){
   typeRadios.forEach(function(r){r.addEventListener("change",syncPaidNote);});syncPaidNote();
   regForm.addEventListener("submit",function(e){
     e.preventDefault();
-    if(!settings().registrationOpen){applyRegistrationState();return;}
     if(!validateForm(regForm))return;
-    var data=new FormData(regForm);
-    var record={id:Date.now(),name:data.get("full-name"),email:data.get("email"),phone:data.get("phone"),
-      location:data.get("location"),category:data.get("category"),program:data.get("program"),
-      type:data.get("program-type"),reason:data.get("reason"),consent:!!data.get("consent"),
-      paymentStatus:(data.get("program-type")==="Paid program")?"Awaiting Academy confirmation":"Free / not applicable",
-      submittedAt:new Date().toISOString()};
-    var all=read(LS.reg,[]);all.push(record);write(LS.reg,all);
-    regForm.reset();syncPaidNote();
-    var box=$("#register-success");
-    if(box){box.style.display="block";box.scrollIntoView&&box.scrollIntoView({block:"center"});}
+    submitNetlify(regForm,"#register-success","#register-error");
+    setTimeout(syncPaidNote,50);
   });
 }
 
@@ -860,112 +783,10 @@ if(regForm){
 var contactForm=$("#contact-form");
 if(contactForm){contactForm.addEventListener("submit",function(e){
   e.preventDefault();if(!validateForm(contactForm))return;
-  var data=new FormData(contactForm);
-  var all=read(LS.msg,[]);
-  all.push({id:Date.now(),name:data.get("name"),email:data.get("email"),type:data.get("enquiry-type"),
-    subject:data.get("subject"),message:data.get("message"),submittedAt:new Date().toISOString()});
-  write(LS.msg,all);contactForm.reset();
-  var box=$("#contact-success");
-  if(box){box.style.display="block";box.scrollIntoView&&box.scrollIntoView({block:"center"});}
+  submitNetlify(contactForm,"#contact-success","#contact-error");
 });}
 
-/* Admin (test mode, on-device only) */
-function fmtDate(iso){try{return new Date(iso).toLocaleString();}catch(e){return iso;}}
-function renderAdmin(){
-  var root=$("#admin-root");if(!root)return;
-  var regs=read(LS.reg,[]),msgs=read(LS.msg,[]),c=custom(),s=settings();
-  $("#stat-regs").textContent=regs.length;
-  $("#stat-msgs").textContent=msgs.length;
-  $("#stat-custom").textContent=c.programs.length+c.events.length+c.articles.length;
-  $("#stat-reg-state").textContent=s.registrationOpen?"Open":"Closed";
-  var toggle=$("#toggle-registration");
-  if(toggle)toggle.textContent=s.registrationOpen?"Close registration":"Open registration";
-  var linkInput=$("#community-link-input");
-  if(linkInput&&document.activeElement!==linkInput)linkInput.value=s.communityLink||"";
-
-  var regBody=$("#reg-table-body");
-  if(regBody){
-    regBody.innerHTML=regs.length?regs.map(function(r){
-      return "<tr><td>"+esc(r.name)+"<br><span class='meta'>"+esc(r.email)+"<br>"+esc(r.phone)+"</span></td>"+
-      "<td>"+esc(r.program)+"<br><span class='meta'>"+esc(r.type)+"</span></td>"+
-      "<td>"+esc(r.category)+"<br><span class='meta'>"+esc(r.location)+"</span></td>"+
-      "<td>"+esc(r.paymentStatus)+"</td><td>"+esc(fmtDate(r.submittedAt))+"</td>"+
-      "<td><button type='button' class='btn small danger' data-del-reg='"+r.id+"'>Delete</button></td></tr>";
-    }).join(""):"<tr><td colspan='6'>No registrations yet on this device. Submit the registration form to test.</td></tr>";
-  }
-  var msgList=$("#msg-list");
-  if(msgList){
-    msgList.innerHTML=msgs.length?msgs.map(function(m){
-      return "<li><strong>"+esc(m.subject)+"</strong> <span class='badge blue'>"+esc(m.type)+"</span>"+
-      "<p>"+esc(m.message)+"</p><p class='meta'>"+esc(m.name)+" &middot; "+esc(m.email)+" &middot; "+esc(fmtDate(m.submittedAt))+"</p>"+
-      "<button type='button' class='btn small danger' data-del-msg='"+m.id+"'>Delete message</button></li>";
-    }).join(""):"<li>No contact messages yet on this device.</li>";
-  }
-  var customList=$("#custom-list");
-  if(customList){
-    var items=[];
-    c.programs.forEach(function(p,i){items.push("<li><span class='badge'>Program</span> <strong>"+esc(p.title)+"</strong> "+
-      "<button type='button' class='btn small danger' data-del-custom='programs:"+i+"'>Delete</button></li>");});
-    c.events.forEach(function(e2,i){items.push("<li><span class='badge blue'>Event</span> <strong>"+esc(e2.title)+"</strong> "+
-      "<button type='button' class='btn small danger' data-del-custom='events:"+i+"'>Delete</button></li>");});
-    c.articles.forEach(function(a,i){items.push("<li><span class='badge'>Article</span> <strong>"+esc(a.title)+"</strong> "+
-      "<button type='button' class='btn small danger' data-del-custom='articles:"+i+"'>Delete</button></li>");});
-    customList.innerHTML=items.length?items.join(""):"<li>Nothing added yet. Use the forms below to test adding a program, event or article.</li>";
-  }
-  $$("[data-del-reg]").forEach(function(b){b.addEventListener("click",function(){
-    write(LS.reg,read(LS.reg,[]).filter(function(r){return String(r.id)!==b.getAttribute("data-del-reg");}));renderAdmin();});});
-  $$("[data-del-msg]").forEach(function(b){b.addEventListener("click",function(){
-    write(LS.msg,read(LS.msg,[]).filter(function(m){return String(m.id)!==b.getAttribute("data-del-msg");}));renderAdmin();});});
-  $$("[data-del-custom]").forEach(function(b){b.addEventListener("click",function(){
-    var parts=b.getAttribute("data-del-custom").split(":"),cc=custom();
-    cc[parts[0]].splice(Number(parts[1]),1);write(LS.custom,cc);renderCustom();renderAdmin();applyBlogFilter();});});
-}
-function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';}
-var exportBtn=$("#export-csv");
-if(exportBtn)exportBtn.addEventListener("click",function(){
-  var regs=read(LS.reg,[]);
-  var head=["Name","Email","Phone/WhatsApp","Location","Category","Program","Type","Reason","Consent","Payment status","Submitted"];
-  var lines=[head.map(csvCell).join(",")].concat(regs.map(function(r){
-    return [r.name,r.email,r.phone,r.location,r.category,r.program,r.type,r.reason,r.consent?"Yes":"No",r.paymentStatus,r.submittedAt].map(csvCell).join(",");
-  }));
-  var blob=new Blob([lines.join("\n")],{type:"text/csv"});
-  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
-  a.download="wrytespark-registrations.csv";document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
-});
-var toggleBtn=$("#toggle-registration");
-if(toggleBtn)toggleBtn.addEventListener("click",function(){
-  var s=settings();s.registrationOpen=!s.registrationOpen;write(LS.settings,s);
-  applyRegistrationState();renderAdmin();
-});
-var saveLinkBtn=$("#save-community-link");
-if(saveLinkBtn)saveLinkBtn.addEventListener("click",function(){
-  var input=$("#community-link-input"),s=settings();
-  s.communityLink=input.value.trim();write(LS.settings,s);wireCommunity();
-  var note=$("#community-link-saved");if(note){note.style.display="block";}
-});
-function wireAddForm(formId,kind,fields,after){
-  var form=$(formId);if(!form)return;
-  form.addEventListener("submit",function(e){
-    e.preventDefault();if(!validateForm(form))return;
-    var data=new FormData(form),item={};
-    fields.forEach(function(f){item[f]=data.get(f);});
-    var c=custom();c[kind].push(item);write(LS.custom,c);
-    form.reset();renderCustom();renderAdmin();applyBlogFilter();
-    var note=$(after);if(note)note.style.display="block";
-  });
-}
-wireAddForm("#add-program-form","programs",["title","category","description"],"#add-program-done");
-wireAddForm("#add-event-form","events",["title","category","when","description"],"#add-event-done");
-wireAddForm("#add-article-form","articles",["title","category","excerpt","body"],"#add-article-done");
-var clearBtn=$("#clear-test-data");
-if(clearBtn)clearBtn.addEventListener("click",function(){
-  if(!confirm("Delete all test registrations, messages and added content on this device?"))return;
-  [LS.reg,LS.msg,LS.custom].forEach(function(k){localStorage.removeItem(k);});
-  renderCustom();renderAdmin();applyBlogFilter();
-});
-
-renderCustom();wireCommunity();applyBlogFilter();renderAdmin();route();
+applyBlogFilter();route();
 })();
 """
 
@@ -1015,6 +836,7 @@ def footer(preview=False):
       <div>
         <h3>WryteSpark Academy</h3>
         <p>Think critically. Write intentionally. Communicate with confidence.</p>
+        <p><a href="mailto:wrytesparkacademy@gmail.com">wrytesparkacademy@gmail.com</a></p>
       </div>
       <nav aria-label="Footer navigation">
         <h3>Explore</h3>
@@ -1029,7 +851,6 @@ def footer(preview=False):
           <li><a href="{href('founder')}">Meet the Founder</a></li>
           <li><a href="{href('impact')}">Testimonials &amp; Impact</a></li>
           <li><a href="{href('contact')}">Contact &amp; partnerships</a></li>
-          <li><a href="{href('admin')}">Admin (test mode)</a></li>
         </ul>
       </div>
     </div>
@@ -1327,7 +1148,6 @@ def programs_body():
 <div class="section-head"><p class="eyebrow">Our three learning pillars</p>
 <h2>Think. Write. Connect.</h2></div>
 <div class="grid cols-3">{''.join(cards)}</div>
-<div id="custom-programs" class="grid cols-3" style="margin-top:20px"></div>
 </div></section>
 {''.join(details)}
 <section class="section alt"><div class="wrap">
@@ -1373,10 +1193,10 @@ def spark_body():
 <h2>A space to learn and become</h2>
 <p class="lead">Learn, share ideas, and build confidence to express yourself.</p>
 <div class="btn-row">
-<a class="btn" href="register.html" data-community-join data-preselect="Spark Trybe Community">Join Spark Trybe</a>
+<a class="btn" href="register.html" data-preselect="Spark Trybe Community">Join Spark Trybe</a>
 <a class="btn secondary" href="blog.html">Read Writing Friday</a>
 </div>
-<p class="hint" id="community-link-note" style="margin-top:14px">
+<p class="hint" style="margin-top:14px">
 Official community link coming once confirmed.</p>
 </div>
 {img("community")}
@@ -1403,7 +1223,7 @@ Official community link coming once confirmed.</p>
 <p class="eyebrow">Join the community</p>
 <h2>Grow with people who understand your journey</h2>
 <div class="btn-row">
-<a class="btn" href="register.html" data-community-join data-preselect="Spark Trybe Community">Join Spark Trybe</a>
+<a class="btn" href="register.html" data-preselect="Spark Trybe Community">Join Spark Trybe</a>
 <a class="btn secondary" href="events.html">Explore Events</a>
 </div>
 </div>
@@ -1448,13 +1268,11 @@ def events_body():
 <div class="section-head" style="margin-top:30px"><p class="eyebrow">Upcoming events</p>
 <h2>Learn, exchange ideas, connect</h2>
 <p class="lead">Learn, exchange ideas, connect.</p></div>
-<div id="custom-events" class="grid cols-3"></div>
 <div class="empty-state" id="events-empty">
 <h3>Upcoming events will be announced here</h3>
 <p>Dates and speakers appear once confirmed.</p>
 <div class="btn-row">
-<a class="btn" href="events.html#upcoming">Explore Upcoming Events</a>
-<a class="btn secondary" href="register.html" data-preselect="Events">Register for This Event</a>
+<a class="btn secondary" href="register.html" data-preselect="Events">Get Event Updates</a>
 <a class="btn secondary" href="spark-trybe.html">Join Spark Trybe</a></div>
 </div>
 </div></section>
@@ -1498,7 +1316,7 @@ def blog_body():
                  "Growth resources", "Learning tools"]
     resource_cards = "".join(f"""<article class="resource-tile"><span class="num">{i:02d}</span>
 <h3>{r}</h3>
-<button type="button" class="btn small ghost" disabled>Download</button></article>"""
+<span class="badge">Coming soon</span></article>"""
                              for i, r in enumerate(resources, 1))
     return f"""
 {page_hero("Blog &amp; Resources", "Ideas worth thinking about. Lessons worth applying.",
@@ -1521,7 +1339,6 @@ def blog_body():
 </div>
 {featured_card(ARTICLES[0])}
 <div class="grid cols-2" id="blog-grid">{article_cards(ARTICLES[1:])}</div>
-<div id="custom-articles" class="grid cols-3" style="margin-top:18px"></div>
 <div class="empty-state" id="blog-none" style="display:none;margin-top:18px">
 <h3>No articles match</h3>
 <p>Try another word.</p>
@@ -1623,14 +1440,15 @@ def register_body():
 <p class="lead">Pathways are being prepared. Register for details first.</p>
 <p>Free and paid programs. Payment via official channels only.</p>
 <img class="split-img" data-img="desk" src="images/desk.jpg" alt="A notebook, pen and coffee on a writer&rsquo;s desk" loading="lazy" decoding="async" style="margin-top:20px">
-<div class="notice test"><strong>Test mode:</strong> saved on this device only. Email and payment not connected yet.</div>
+<div class="notice info"><strong>How it works:</strong> submit this form and the Academy will reply by email with next steps. No payment is taken on this page.</div>
 </div>
 <div class="form-card">
-<div class="notice error" id="registration-closed" style="display:none" role="alert">
-<strong>Registration is currently closed.</strong> Please check back soon, or contact the Academy.</div>
 <div class="notice success" id="register-success" style="display:none" role="status">
-<strong>You&rsquo;re registered!</strong> <em>(Test mode: saved on this device only.)</em></div>
-<form id="register-form" data-validate novalidate>
+<strong>Registration received!</strong> Thank you &mdash; the Academy will reply by email with next steps.</div>
+<div class="notice error" id="register-error" style="display:none" role="alert"><strong>Could not send just now.</strong> Please email us at <a href="mailto:wrytesparkacademy@gmail.com">wrytesparkacademy@gmail.com</a> and we will register you.</div>
+<form id="register-form" name="registration" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-validate novalidate>
+<input type="hidden" name="form-name" value="registration">
+<p class="honeypot"><label>Don&rsquo;t fill this out: <input name="bot-field"></label></p>
 <div class="field"><label for="reg-name">Full name *</label>
 <input type="text" id="reg-name" name="full-name" autocomplete="name" required>
 <p class="error-text">Please enter your full name.</p></div>
@@ -1667,11 +1485,11 @@ def register_body():
 <textarea id="reg-reason" name="reason" required placeholder="Your goal, briefly&hellip;"></textarea>
 <p class="error-text">Please tell us briefly why you want to join.</p></div>
 <div class="field"><div class="check-field">
-<input type="checkbox" id="reg-consent" name="consent" required>
+<input type="checkbox" id="reg-consent" name="consent" value="yes" required>
 <label for="reg-consent" style="font-weight:600">I consent to WryteSpark Academy storing my details for registration. *</label>
 </div><p class="error-text">Please give your consent so we can process your registration.</p></div>
 <button class="btn" type="submit" id="reg-submit" style="width:100%">Register for a Program</button>
-<p class="hint" style="color:var(--muted);font-size:.88rem;margin-top:12px">Test mode: this device only.</p>
+<p class="hint" style="color:var(--muted);font-size:.88rem;margin-top:12px">Questions? <a href="mailto:wrytesparkacademy@gmail.com">wrytesparkacademy@gmail.com</a></p>
 </form>
 </div>
 </div></section>
@@ -1685,9 +1503,10 @@ def contact_body():
              "Sponsorship opportunities"]
     chips = "".join(f"<li>{a}</li>" for a in areas)
     options = "".join(f"<option>{a}</option>" for a in areas)
-    channels = ["Email", "WhatsApp", "LinkedIn", "Instagram", "Facebook"]
-    contact_list = "".join(
-        f'<li><span class="who">{c}</span><span class="pending">To be provided</span></li>'
+    channels = ["WhatsApp", "LinkedIn", "Instagram", "Facebook"]
+    contact_list = ('<li><span class="who">Email</span>'
+                    '<a href="mailto:wrytesparkacademy@gmail.com">wrytesparkacademy@gmail.com</a></li>') + "".join(
+        f'<li><span class="who">{c}</span><span class="pending">Coming soon</span></li>'
         for c in channels)
     return f"""
 {page_hero("Contact Us", "Let&rsquo;s start a meaningful conversation.",
@@ -1700,14 +1519,17 @@ def contact_body():
 <div class="card" style="margin-top:20px">
 <h3>Official contact information</h3>
 <ul class="contact-list">{contact_list}</ul>
-<p class="hint" style="margin-top:10px">Published once confirmed. Use the form for now.</p>
+<p class="hint" style="margin-top:10px">More channels coming soon. Email or the form reaches us fastest.</p>
 </div>
 <p style="margin-top:16px"><a href="programs.html#faq">Read our FAQs</a> first.</p>
 </div>
 <div class="form-card">
 <div class="notice success" id="contact-success" style="display:none" role="status">
-<strong>Message received.</strong> <em>(Test mode: this device only.)</em></div>
-<form id="contact-form" data-validate novalidate>
+<strong>Message received.</strong> Thank you &mdash; we will reply by email.</div>
+<div class="notice error" id="contact-error" style="display:none" role="alert"><strong>Could not send just now.</strong> Please email us at <a href="mailto:wrytesparkacademy@gmail.com">wrytesparkacademy@gmail.com</a>.</div>
+<form id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-validate novalidate>
+<input type="hidden" name="form-name" value="contact">
+<p class="honeypot"><label>Don&rsquo;t fill this out: <input name="bot-field"></label></p>
 <div class="field"><label for="contact-name">Full name *</label>
 <input type="text" id="contact-name" name="name" autocomplete="name" required>
 <p class="error-text">Please enter your full name.</p></div>
@@ -1726,7 +1548,7 @@ def contact_body():
 <textarea id="contact-message" name="message" required placeholder="Write your message&hellip;"></textarea>
 <p class="error-text">Please write your message.</p></div>
 <button class="btn" type="submit" style="width:100%">Send Message</button>
-<p class="hint" style="color:var(--muted);font-size:.88rem;margin-top:12px">Test mode: this device only.</p>
+<p class="hint" style="color:var(--muted);font-size:.88rem;margin-top:12px">Prefer email? <a href="mailto:wrytesparkacademy@gmail.com">wrytesparkacademy@gmail.com</a></p>
 </form>
 </div>
 </div></section>
@@ -1738,7 +1560,7 @@ def privacy_body():
 """ + page_hero("Legal", "Privacy Policy",
   "How we handle your information. Draft.") + """
 <section class="section"><div class="wrap narrow prose">
-<div class="notice test"><strong>Draft:</strong> for legal review before launch.</div>
+<div class="notice info"><strong>Draft:</strong> for legal review before launch.</div>
 <h2>What we collect</h2>
 <p>The details you give us: name, email, phone, location and program choice.</p>
 <h2>Why we collect it</h2>
@@ -1746,13 +1568,13 @@ def privacy_body():
 <h2>Consent</h2>
 <p>Registration needs your consent. Withdraw it anytime via Contact.</p>
 <h2>Sharing</h2>
-<p>Only authorised administrators and necessary service providers.</p>
+<p>Only authorised Academy team members and necessary service providers (for example, our form and hosting provider).</p>
 <h2>Security</h2>
-<p>HTTPS and protected admin access on the live site.</p>
+<p>This site is served over HTTPS, and form submissions are handled by our hosting provider.</p>
 <h2>Your rights</h2>
 <p>Request access, correction or deletion via <a href="contact.html">Contact</a>.</p>
-<h2>Test version note</h2>
-<p>Test version: submissions stay in your browser. Nothing is sent.</p>
+<h2>Contact us about privacy</h2>
+<p>Email <a href="mailto:wrytesparkacademy@gmail.com">wrytesparkacademy@gmail.com</a>.</p>
 </div></section>
 """
 
@@ -1762,7 +1584,7 @@ def terms_body():
 """ + page_hero("Legal", "Terms of Use",
   "Using this website. Draft.") + """
 <section class="section"><div class="wrap narrow prose">
-<div class="notice test"><strong>Draft:</strong> refund and certificate policies added once confirmed.</div>
+<div class="notice info"><strong>Draft:</strong> refund and certificate policies added once confirmed.</div>
 <h2>About this website</h2>
 <p>Our programs, community, events and resources.</p>
 <h2>Programs and registration</h2>
@@ -1779,121 +1601,13 @@ def terms_body():
 """
 
 
-def admin_body():
-    return """
-""" + page_hero("Admin", "Admin Dashboard (Test Mode)",
-  "Preview how registrations, messages and content will be managed.") + """
-<section class="section"><div class="wrap" id="admin-root">
-<div class="notice test"><strong>Test mode &mdash; on this device only.</strong> This dashboard reads
-submissions saved in this browser. There is no login and no server yet: real admin access, email
-notifications and payments need a backend/CMS, which is a launch decision for the Academy. Do not store
-real participant data here.</div>
-
-<div class="admin-stats">
-<div class="stat"><span class="num" id="stat-regs">0</span><span class="lbl">Registrations</span></div>
-<div class="stat"><span class="num" id="stat-msgs">0</span><span class="lbl">Messages</span></div>
-<div class="stat"><span class="num" id="stat-custom">0</span><span class="lbl">Added content</span></div>
-<div class="stat"><span class="num" id="stat-reg-state">Open</span><span class="lbl">Registration</span></div>
-</div>
-
-<h2>Registrations</h2>
-<div class="admin-tools">
-<button type="button" class="btn small" id="export-csv">Export registrations (CSV)</button>
-<button type="button" class="btn small secondary" id="toggle-registration">Close registration</button>
-<button type="button" class="btn small danger" id="clear-test-data">Clear all test data</button>
-</div>
-<div class="table-wrap"><table>
-<thead><tr><th>Participant</th><th>Program</th><th>Category</th><th>Payment status</th><th>Submitted</th><th></th></tr></thead>
-<tbody id="reg-table-body"></tbody>
-</table></div>
-
-<h2 style="margin-top:36px">Contact messages</h2>
-<ul class="record-list" id="msg-list"></ul>
-
-<h2 style="margin-top:36px">Community link</h2>
-<div class="form-card" style="margin-bottom:34px">
-<div class="notice success" id="community-link-saved" style="display:none" role="status">Community link saved on this device. The Join Spark Trybe button now opens it.</div>
-<div class="field"><label for="community-link-input">Spark Trybe invitation link</label>
-<input type="url" id="community-link-input" placeholder="Paste the approved community link here">
-<p class="hint">Placeholder until the Academy confirms the official link. In the live site this is edited in the CMS without rebuilding the page.</p></div>
-<button type="button" class="btn small" id="save-community-link">Save community link</button>
-</div>
-
-<h2>Content you added (test CMS)</h2>
-<ul class="record-list" id="custom-list"></ul>
-
-<div class="grid cols-3" style="margin-top:26px">
-<div class="form-card">
-<h3>Add a program</h3>
-<div class="notice success" id="add-program-done" style="display:none" role="status">Program added. See it on the Programs page.</div>
-<form id="add-program-form" data-validate novalidate>
-<div class="field"><label for="ap-title">Program title *</label>
-<input type="text" id="ap-title" name="title" required><p class="error-text">Please add a title.</p></div>
-<div class="field"><label for="ap-category">Category *</label>
-<select id="ap-category" name="category" required><option value="">Choose</option>
-<option>Think</option><option>Write</option><option>Connect</option><option>General</option></select>
-<p class="error-text">Please choose a category.</p></div>
-<div class="field"><label for="ap-desc">Short description *</label>
-<textarea id="ap-desc" name="description" required></textarea><p class="error-text">Please add a description.</p></div>
-<button class="btn small" type="submit">Add program</button>
-</form></div>
-
-<div class="form-card">
-<h3>Add an event</h3>
-<div class="notice success" id="add-event-done" style="display:none" role="status">Event added. See it on the Events page.</div>
-<form id="add-event-form" data-validate novalidate>
-<div class="field"><label for="ae-title">Event title *</label>
-<input type="text" id="ae-title" name="title" required><p class="error-text">Please add a title.</p></div>
-<div class="field"><label for="ae-category">Category *</label>
-<select id="ae-category" name="category" required><option value="">Choose</option>
-<option>Webinar</option><option>Panel Discussion</option><option>Workshop</option>
-<option>Masterclass</option><option>Writing Challenge</option>
-<option>Community Conversation</option><option>Training Session</option>
-<option>Special Learning Event</option></select>
-<p class="error-text">Please choose a category.</p></div>
-<div class="field"><label for="ae-when">Date / time / venue</label>
-<input type="text" id="ae-when" name="when" placeholder="e.g. To be announced"></div>
-<div class="field"><label for="ae-desc">Description *</label>
-<textarea id="ae-desc" name="description" required></textarea><p class="error-text">Please add a description.</p></div>
-<button class="btn small" type="submit">Add event</button>
-</form></div>
-
-<div class="form-card">
-<h3>Publish an article</h3>
-<div class="notice success" id="add-article-done" style="display:none" role="status">Article added. See it on the Blog page.</div>
-<form id="add-article-form" data-validate novalidate>
-<div class="field"><label for="aa-title">Article title *</label>
-<input type="text" id="aa-title" name="title" required><p class="error-text">Please add a title.</p></div>
-<div class="field"><label for="aa-category">Category *</label>
-<select id="aa-category" name="category" required><option value="">Choose</option>
-<option>Writing Friday</option><option>Writing and Communication</option>
-<option>Personal Development</option><option>Critical Thinking</option>
-<option>Leadership and Influence</option><option>Creativity and Innovation</option>
-<option>Self-Discovery</option><option>Community Stories</option>
-<option>Educational Resources</option></select>
-<p class="error-text">Please choose a category.</p></div>
-<div class="field"><label for="aa-excerpt">Short excerpt *</label>
-<textarea id="aa-excerpt" name="excerpt" required></textarea><p class="error-text">Please add an excerpt.</p></div>
-<div class="field"><label for="aa-body">Article text *</label>
-<textarea id="aa-body" name="body" required placeholder="Separate paragraphs with a blank line."></textarea>
-<p class="error-text">Please add the article text.</p></div>
-<button class="btn small" type="submit">Publish article</button>
-</form></div>
-</div>
-
-<div class="notice info" style="margin-top:26px"><strong>What the live version adds:</strong> secure
-admin login with roles, a real participant database, automatic email confirmations, payment tracking,
-backups and analytics. Those need hosting/backend, email service and payment provider decisions &mdash;
-see README.md.</div>
-</div></section>
-"""
-
 
 ORG_LD = {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
     "name": SITE,
     "slogan": TAGLINE,
+    "email": "wrytesparkacademy@gmail.com",
     "description": "A growth-oriented learning organization that uses writing, critical thinking and "
                    "effective communication as foundations for self-discovery, personal development, "
                    "professional growth, leadership and innovation.",
@@ -1942,9 +1656,6 @@ PAGES = [
     ("terms", "Terms of Use | WryteSpark Academy",
      "Terms for using the WryteSpark Academy website, programs and community.",
      terms_body, "", ORG_LD),
-    ("admin", "Admin Dashboard (Test Mode) | WryteSpark Academy",
-     "Test-mode admin dashboard for WryteSpark Academy registrations, messages and content.",
-     admin_body, "", None),
 ]
 
 for _a in ARTICLES:
@@ -1962,7 +1673,7 @@ FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
 
 
 def head(title, desc, ld=None, inline_css=False, noindex=False):
-    style = f"<style>{css_text(embed_fonts=True)}</style>" if inline_css else '<link rel="stylesheet" href="styles.css?v=6">'
+    style = f"<style>{css_text(embed_fonts=True)}</style>" if inline_css else '<link rel="stylesheet" href="styles.css?v=7">'
     robots = '<meta name="robots" content="noindex,nofollow">' if noindex else '<meta name="robots" content="index,follow">'
     ld_tag = ""
     if ld:
@@ -1990,11 +1701,11 @@ def head(title, desc, ld=None, inline_css=False, noindex=False):
 
 
 def render_static(slug, title, desc, body_fn, active, ld):
-    return (head(title, desc, ld, noindex=(slug == "admin"))
+    return (head(title, desc, ld)
             + "\n<body>\n" + header(active)
             + '\n<main id="main">\n' + body_fn() + "\n</main>\n"
             + footer()
-            + '\n<script src="app.js?v=6" defer></script>\n</body>\n</html>\n')
+            + '\n<script src="app.js?v=7" defer></script>\n</body>\n</html>\n')
 
 
 LINK_RE = re.compile(r'href="([a-z0-9-]+)\.html(?:#([a-z0-9-]+))?"')
@@ -2064,8 +1775,7 @@ EXPORT_README = """# WryteSpark Academy — Website (founder review version)
 
 **Think. Write. Connect.**
 
-The WryteSpark Academy website, prepared for the founder to review through a
-GitHub Pages link. This repository (name: `wrytespark`) holds a **text-only
+The WryteSpark Academy website, live on Netlify (main link https://wrytespark.netlify.app), code stored on GitHub. This repository (name: `wrytespark`) holds a **text-only
 export**: the Montserrat font and the photos are inlined as data URIs inside
 `styles.css` and the HTML pages, so the site works standalone on GitHub
 Pages with no separate binary files. `index.html` is the homepage;
@@ -2083,27 +1793,22 @@ Open the GitHub Pages link for this repository
 (Settings > Pages > deploy from branch, root folder, if it is not on yet).
 Tap through: Home, About, Programs, Spark Trybe, Events, Blog (search +
 filter work), the three Writing Friday articles, Testimonials & Impact,
-Contact, Register, Privacy, Terms, and Admin (footer link).
+Contact, Register, Privacy and Terms.
 
-## What's real vs test-mode
+## What's real now
 
 **Real now:** all public pages and copy from the brief, Think/Write/Connect
 program pathways, Spark Trybe + Spark Tribe Challenge + Writing Friday,
 Testimonials & Impact (verified-only placeholders), three original articles
-with search/filter across the nine blog categories, form validation,
-registration open/closed toggle, CSV export, add program/event/article
-workflow.
-
-**Test-mode only (on-device, localStorage):** form submissions, the admin
-dashboard, the community link and added content are saved only in the
-browser on that device. There is **no login, no server, no email and no
-payment** yet — the pages say so plainly. Real admin access needs a
-backend/CMS; email confirmations need an email service; paid programs need
-a payment provider.
+with search/filter across the nine blog categories, and form validation.
+Contact + Registration submit through **Netlify Forms** on the main link
+(https://wrytespark.netlify.app); submissions appear in the Netlify
+dashboard and can notify wrytesparkacademy@gmail.com. On GitHub Pages /
+local preview the forms cannot submit and show the brand email instead.
+No payment is taken on the site yet.
 
 **Deliberately not invented:** testimonials, participant numbers, fees,
-dates/schedules, facilitator names, founder story/photo, official
-email/social/WhatsApp links, refund/certificate policies. Where the brief
+dates/schedules, facilitator names, founder story/photo, official social/WhatsApp links, refund/certificate policies. Where the brief
 had no confirmed content, the site shows honest "coming soon / to be
 confirmed" states.
 
@@ -2114,19 +1819,19 @@ confirmed" states.
 3. Founder story, biography and approved photo for the About page.
 4. Launch programs: titles, curriculum, level, format, schedule/duration,
    fees, facilitators, registration deadlines, free vs paid.
-5. Official contact details (email, WhatsApp, LinkedIn, Instagram,
-   Facebook — shown as "To be provided") and the Spark Trybe community link.
+5. Official WhatsApp, LinkedIn, Instagram and Facebook links (shown as
+   "Coming soon"; brand email wrytesparkacademy@gmail.com is live) and the
+   Spark Trybe community link.
 6. Domain name (then update `sitemap.xml` / `robots.txt` placeholders).
 7. Payment provider + refund/cancellation/certificate policies.
-8. Email service for registration confirmations and notifications.
-9. Backend/CMS hosting for real admin login and the participant database,
-   and who manages registrations, content, enquiries and payments.
+8. Enable Netlify form email notifications to wrytesparkacademy@gmail.com.
+9. Who manages Netlify form submissions, content, enquiries and payments.
 10. Approved testimonials, success stories, event photos and verified
     impact figures (genuine and verified only, with permission).
 11. Legal review of the Privacy Policy / Terms drafts.
 12. Launch year / participant target year confirmation.
 13. Resource Centre downloads (guides, templates, prompts, worksheets,
-    books, frameworks) — download buttons stay "coming soon" until then.
+    books, frameworks) — labelled "Coming soon" until then.
 14. Approved past-event materials for the Events archive.
 
 Photos are **stock placeholders** (free-licence Pexels/Unsplash) until
@@ -2160,9 +1865,7 @@ def build_github_export():
         (export / f"{slug}.html").write_text(page, encoding="utf-8")
     (export / "styles.css").write_text(
         css_text(embed_fonts=True).strip() + "\n", encoding="utf-8")
-    # Admin-added articles fall back to the desk photo; inline it too.
-    app_js = JS.replace('"images/desk.jpg"', json.dumps(image_data_uri("desk")))
-    (export / "app.js").write_text(app_js.strip() + "\n", encoding="utf-8")
+    (export / "app.js").write_text(JS.strip() + "\n", encoding="utf-8")
     for name in ("sitemap.xml", "robots.txt"):
         (export / name).write_text((ROOT / name).read_text(encoding="utf-8"),
                                    encoding="utf-8")
@@ -2193,22 +1896,16 @@ it is not the final public launch yet.
 1. Open **`preview.html`** on your phone. It is one self-contained file — no internet needed.
 2. Tap through everything: Home, About, Programs, Spark Trybe, Events, Blog (search + filter work),
    the three Writing Friday articles, Testimonials & Impact, Contact, Register, Privacy, Terms.
-3. Try the **Register** form and **Contact** form — submit a test entry. You should see the
-   confirmation message. (Test mode: saved on your device only, no email is sent.)
-4. Open the **Admin** page (in the preview, go to the `#/admin` route; in the multi-page site,
-   `admin.html`). Your test registration/message should appear there. Try:
-   - Export registrations (CSV)
-   - Delete a record
-   - Close/open registration, then check the Register page
-   - Save a community link, then check the Join Spark Trybe button
-   - Add a program / event / article, then find it on the Programs / Events / Blog pages
+3. On the main link (https://wrytespark.netlify.app) try the **Register** and
+   **Contact** forms — submissions land in Netlify Forms. In `preview.html`
+   they show the brand-email fallback instead of sending.
 
 ## What's in this folder
 
 | File | What it is |
 |---|---|
 | `preview.html` | **The test version** — whole site in one file, hash routing |
-| `index.html` … `admin.html` | Multi-page static site, ready for GitHub Pages (founder review link) |
+| `index.html` … `terms.html` | Multi-page static site, ready for GitHub Pages (founder review link) |
 | `article-*.html` | Three original Writing Friday starter articles |
 | `styles.css`, `app.js` | Shared design + behaviour (no frameworks, works offline) |
 | `fonts/` | Montserrat variable font (400–800, latin + latin-ext) + OFL licence; embedded in `preview.html` |
@@ -2227,20 +1924,20 @@ as well as a custom domain. A `.nojekyll` file is included so GitHub serves the 
 as they are. `preview.html` is left out of the export; it only duplicates the site as one
 test file. Re-run `python3 build.py` here to regenerate the export after any change.
 
-## What's real vs test-mode
+## What's real now
 
-**Real now:** all public pages and copy from the brief, Think/Write/Connect program pathways,
-Spark Trybe + Spark Tribe Challenge + Writing Friday, a Testimonials & Impact page (verified-only
-placeholders), three original articles with search/filter across the nine blog categories,
-form validation, registration open/closed toggle, CSV export, add program/event/article workflow.
-
-**Test-mode only (on-device, localStorage):** form submissions, admin dashboard, community link,
-added content. There is **no login, no server, no email, no payment** yet — the UI says so plainly.
-Real admin access needs a backend/CMS; email confirmations need an email service; paid programs need a
-payment provider. Those are launch decisions (below), not things to fake.
+**Real now:** all public pages and copy from the brief, Think/Write/Connect
+program pathways, Spark Trybe + Spark Tribe Challenge + Writing Friday,
+Testimonials & Impact (verified-only placeholders), three original articles
+with search/filter across the nine blog categories, and form validation.
+Contact + Registration submit through **Netlify Forms** on the main link
+(https://wrytespark.netlify.app); submissions appear in the Netlify
+dashboard and can notify wrytesparkacademy@gmail.com. On GitHub Pages /
+local preview the forms cannot submit and show the brand email instead.
+No payment is taken on the site yet.
 
 **Deliberately not invented:** testimonials, participant numbers, fees, dates/schedules, facilitator
-names, founder story/photo, official email/social/WhatsApp links, refund/certificate policies.
+names, founder story/photo, official social/WhatsApp links, refund/certificate policies.
 Where the brief had no confirmed content, the site shows honest "coming soon / to be confirmed" states.
 
 ## Decisions Ibrahim / the Academy must supply before launch
@@ -2250,19 +1947,18 @@ Where the brief had no confirmed content, the site shows honest "coming soon / t
 3. **Founder story, biography and approved photo** for the About page.
 4. **Launch programs** — titles, curriculum, level, format, schedule/duration, fees, facilitators,
    registration deadlines, free vs paid.
-5. **Official contact details** — email, WhatsApp, LinkedIn, Instagram, Facebook (shown as
-   "To be provided" on the Contact page) and the WhatsApp/Spark Trybe community link.
+5. **Official contact details** — WhatsApp, LinkedIn, Instagram, Facebook (shown as
+   "Coming soon" on the Contact page; brand email is live) and the Spark Trybe community link.
 6. **Domain name** (then update `sitemap.xml`, `robots.txt` and add canonical/OG URLs).
 7. **Payment provider** for paid programs + refund/cancellation/certificate policies.
-8. **Email service** for registration confirmations and notifications.
-9. **Backend/CMS hosting** for real admin login, participant database, backups and analytics —
-   and who manages registrations, content, enquiries and payments after launch.
+8. **Email notifications** — enable Netlify form notifications to the brand email.
+9. **Operations** — who manages Netlify form submissions, content, enquiries and payments.
 10. **Approved testimonials, success stories, event photos and verified impact figures** for the
     Testimonials & Impact page (genuine and verified only, with permission for names/photos/work).
 11. **Legal review** of Privacy Policy / Terms drafts.
 12. **Launch year / participant target year** confirmation (the brief flagged this as unsettled).
 13. **Resource Centre downloads** — writing guides, templates, journaling prompts, worksheets,
-    recommended books and frameworks to upload (download buttons stay "coming soon" until then).
+    recommended books and frameworks to upload (labelled "Coming soon" until then).
 14. **Founder story/profile** for About (placeholder shown) and approved past-event materials
     (highlights, photos, summaries, recordings, feedback, takeaways) for the Events archive.
 
@@ -2303,14 +1999,14 @@ def main():
 
     urls = "\n".join(
         f"  <url><loc>https://YOUR-DOMAIN.example/{'' if slug == 'index' else slug + '.html'}</loc></url>"
-        for slug, *_ in PAGES if slug != "admin")
+        for slug, *_ in PAGES)
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         "<!-- Replace YOUR-DOMAIN.example with the confirmed Academy domain before launch. -->\n"
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + urls + "\n</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(
-        "User-agent: *\nAllow: /\nDisallow: /admin.html\n\n"
+        "User-agent: *\nAllow: /\n\n"
         "# Replace with the confirmed domain before launch:\n"
         "# Sitemap: https://YOUR-DOMAIN.example/sitemap.xml\n", encoding="utf-8")
     (ROOT / "README.md").write_text(README, encoding="utf-8")
