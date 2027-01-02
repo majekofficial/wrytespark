@@ -1673,7 +1673,7 @@ FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
 
 
 def head(title, desc, ld=None, inline_css=False, noindex=False):
-    style = f"<style>{css_text(embed_fonts=True)}</style>" if inline_css else '<link rel="stylesheet" href="styles.css?v=7">'
+    style = f"<style>{css_text(embed_fonts=True)}</style>" if inline_css else '<link rel="stylesheet" href="styles.css?v=8">'
     robots = '<meta name="robots" content="noindex,nofollow">' if noindex else '<meta name="robots" content="index,follow">'
     ld_tag = ""
     if ld:
@@ -1705,7 +1705,7 @@ def render_static(slug, title, desc, body_fn, active, ld):
             + "\n<body>\n" + header(active)
             + '\n<main id="main">\n' + body_fn() + "\n</main>\n"
             + footer()
-            + '\n<script src="app.js?v=7" defer></script>\n</body>\n</html>\n')
+            + '\n<script src="app.js?v=8" defer></script>\n</body>\n</html>\n')
 
 
 LINK_RE = re.compile(r'href="([a-z0-9-]+)\.html(?:#([a-z0-9-]+))?"')
